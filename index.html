@@ -3,23 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tapme | بطاقات وستيكرات NFC</title>
-<meta name="description" content="بطاقات وستيكرات NFC: الحريف يقرّب تليفونه وتتحلّو البروفيل، الروابط ولا صفحة تقييم Google.">
-<meta name="theme-color" content="#ffc915">
+<title>Tapme | بطاقات NFC وتقييم Google بـ 25 دينار</title>
+<meta name="description" content="بطاقة Tapme: الحريف يقرّب تليفونو، وتتحلّ صفحة التقييم متاعك على Google ولا البروفيل. 25 دينار، والكوموند على WhatsApp.">
+<meta name="theme-color" content="#160d26">
 <link rel="canonical" href="https://mohsnisaber1-bit.github.io/Tapme/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mohsnisaber1-bit.github.io/Tapme/">
-<meta property="og:title" content="Tapme | بطاقات وستيكرات NFC">
-<meta property="og:description" content="قرّب التليفون، والباقي يتحلّ وحدو.">
+<meta property="og:title" content="خلّي حريفك يقيّمك قبل ما يخرج">
+<meta property="og:description" content="بطاقات NFC وتقييم Google من Tapme. البطاقة بـ 25 دينار.">
 <meta property="og:image" content="https://mohsnisaber1-bit.github.io/Tapme/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/lalezar-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
-<script src="config.js" defer></script>
-<script src="script.js" defer></script>
+<link rel="preload" href="assets/fonts/alexandria-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=2">
+<script>document.documentElement.classList.add("js")</script>
+<script src="config.js?v=2" defer></script>
+<script src="script.js?v=2" type="module"></script>
 </head>
 <body>
 <a class="skip" href="#main">امشي للمحتوى</a>
@@ -27,157 +28,244 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="waves" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9.5a4 4 0 0 1 0 5M10.5 6.5a9 9 0 0 1 0 11M15 3.5a14 14 0 0 1 0 17"/></g></symbol>
   <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2.5 2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z"/></symbol>
+  <symbol id="bag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 8h14l-1 12H6zM9 8V7a3 3 0 0 1 6 0v1"/></symbol>
 </svg>
 
-<div class="top">
-  <header class="wrap bar">
-    <a class="logo" href="#" aria-label="Tapme، الصفحة الأولى"><svg aria-hidden="true"><use href="#waves"/></svg><span dir="ltr">Tapme</span></a>
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Tapme، الصفحة الأولى"><svg aria-hidden="true"><use href="#waves"/></svg><span dir="ltr">Tapme</span></a>
     <nav aria-label="القائمة">
-      <a href="#products">شنوّة نعملو</a>
-      <a href="#steps">كيفاش تخدم</a>
+      <a href="#shop">المتجر</a>
+      <a href="#features">شنوّة تعمل</a>
+      <a href="#pricing">السوم</a>
+      <a href="#reviews">الآراء</a>
       <a href="#faq">أسئلة</a>
-      <a href="#contact" class="nav-contact">اتصل بينا</a>
     </nav>
-  </header>
-
-  <section class="wrap hero" aria-labelledby="title">
-    <div class="hero-text">
-      <h1 id="title">قرّب التليفون، والباقي يتحلّ وحدو.</h1>
-      <p>بطاقات وستيكرات NFC للمشروع متاعك. الحريف يقرّب تليفونه، وتتحلّو صفحتك في ثانية، من غير ما يفركس على اسمك ولا يصبّ أبليكاسيون.</p>
-      <div class="actions">
-        <a class="btn" href="#contact" data-needs-contact>اطلب بطاقتك</a>
-        <a class="link" href="#steps">شوف كيفاش تخدم</a>
-      </div>
-    </div>
-
-    <div class="demo">
-      <div class="stage" id="stage" data-screen="review">
-        <button class="card" id="tap" type="button" aria-label="قرّب التليفون من البطاقة">
-          <span class="card-name" dir="ltr">Tapme</span>
-          <svg aria-hidden="true"><use href="#waves"/></svg>
-          <span class="card-hint">قرّب تليفونك هنا</span>
-        </button>
-        <span class="ring" aria-hidden="true"></span>
-        <div class="phone" aria-hidden="true">
-          <div class="screen">
-            <div class="view lock"><b dir="ltr">10:24</b><span>قرّبني من البطاقة</span></div>
-
-            <div class="view v-review">
-              <small>تقييم Google</small>
-              <strong>قهوة الحومة</strong>
-              <p>كيفاش كانت التجربة؟</p>
-              <div class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
-              <div class="field">أكتب رايك هنا</div>
-              <div class="fake-btn">انشر</div>
-            </div>
-
-            <div class="view v-social">
-              <small>Instagram</small>
-              <div class="avatar">ق</div>
-              <strong>قهوة الحومة</strong>
-              <div class="fake-btn">تابع</div>
-              <div class="grid"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            </div>
-
-            <div class="view v-chat">
-              <small>WhatsApp</small>
-              <strong>قهوة الحومة</strong>
-              <p class="msg them">عسلامة، كيفاش نجمو نعاونوك؟</p>
-              <p class="msg me">نحب نحجز طاولة لأربعة</p>
-              <div class="field">أكتب ميساج</div>
-            </div>
-
-            <div class="view v-profile">
-              <small>البروفيل</small>
-              <div class="avatar">م</div>
-              <strong>مريم</strong>
-              <p>مصوّرة</p>
-              <div class="fake-btn">سجّل النومرو</div>
-              <div class="row">الموقع</div>
-              <div class="row">Instagram</div>
-              <div class="row">الإيميل</div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <fieldset class="choices">
-        <legend>اختار شنوّة يتحلّ، وجرّب:</legend>
-        <button type="button" data-pick="review" aria-pressed="true">تقييم Google</button>
-        <button type="button" data-pick="social" aria-pressed="false">Instagram</button>
-        <button type="button" data-pick="chat" aria-pressed="false">WhatsApp</button>
-        <button type="button" data-pick="profile" aria-pressed="false">البروفيل</button>
-      </fieldset>
-      <p class="sr" id="status" role="status"></p>
-    </div>
-  </section>
-</div>
+    <button class="bag" type="button" data-open-cart><svg aria-hidden="true"><use href="#bag"/></svg>السلّة <span class="count" id="count">0</span></button>
+  </div>
+</header>
 
 <main id="main">
-  <section class="wrap products" id="products" aria-labelledby="products-title">
-    <h2 id="products-title">بطاقة في جيبك، ولا ستيكر في حانوتك</h2>
-    <div class="pair">
-      <article>
-        <div class="art art-card" aria-hidden="true"><div class="mini back"></div><div class="mini"><span dir="ltr">Tapme</span><svg><use href="#waves"/></svg></div></div>
-        <h3>بطاقة NFC</h3>
-        <p>وقت تتعرّف على حريف، قرّب البطاقة من تليفونه. يلقى نومروك، حساباتك وموقعك في صفحة وحدة، وما عادش يضيّع كارتك.</p>
-      </article>
-      <article>
-        <div class="art art-sticker" aria-hidden="true"><div class="counter"></div><div class="sticker"><svg><use href="#waves"/></svg><span>قرّب هنا</span></div></div>
-        <h3>ستيكر NFC</h3>
-        <p>لصّقو على الكونتوار، الطاولة ولا الفيترينة. الحريف يقرّب وهو واقف قدّامك، ويعطيك رايو على Google ولا يتابعك في وقتها.</p>
-      </article>
+  <section class="show" id="top" aria-labelledby="title">
+    <div class="pin">
+      <div class="flood" aria-hidden="true"></div>
+      <img class="poster" src="assets/hero.webp" width="1300" height="1200" alt="بطاقة تقييم Google صفراء وبطاقة بروفيل بنفسجي غامق من Tapme" fetchpriority="high">
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <div class="wrap chapters">
+        <div class="chapter first">
+          <h1 id="title">خلّي حريفك يقيّمك قبل ما يخرج.</h1>
+          <p>يقرّب تليفونو من البطاقة، وتتحلّو صفحة التقييم متاعك على Google. لا يفركس على اسمك، لا يصبّ أبليكاسيون.</p>
+          <div class="actions">
+            <a class="btn" href="#shop">اشري بطاقتك بـ 25 دينار</a>
+            <a class="link" href="tel:+21658138975"><bdi dir="ltr">+216 58 138 975</bdi></a>
+          </div>
+        </div>
+        <div class="chapter second">
+          <h2>يقرّب تليفونو.</h2>
+          <p>البطاقة على الكونتوار، ولا في يدك. ثانية وبرّا.</p>
+        </div>
+        <div class="chapter third">
+          <h2>وتتحلّ وحدها.</h2>
+          <p>يحطّ النجوم، يكتب كلمة، وينشر. وإنت كمّل خدمتك.</p>
+          <a class="btn" href="#shop">نحب وحدة</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="shop" id="shop" aria-labelledby="shop-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="shop-title">المتجر</h2>
+        <p>اختار، زيد للسلّة، وابعث الكوموند على WhatsApp.</p>
+      </div>
+      <ul class="products" id="products"></ul>
+      <noscript><p>باش تكوموندي، كلّمنا على <a href="tel:+21658138975" dir="ltr">+216 58 138 975</a>.</p></noscript>
+    </div>
+  </section>
+
+  <section class="features" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="demo reveal">
+        <div class="stage" id="stage" data-screen="review">
+          <button class="card" id="tap" type="button" aria-label="قرّب التليفون من البطاقة">
+            <span class="card-name" dir="ltr">Tapme</span>
+            <svg aria-hidden="true"><use href="#waves"/></svg>
+            <span class="card-hint">قرّب تليفونك هنا</span>
+          </button>
+          <span class="ring" aria-hidden="true"></span>
+          <div class="phone" aria-hidden="true"><div class="screen">
+            <div class="view lock"><b dir="ltr">10:24</b><span>قرّبني من البطاقة</span></div>
+            <div class="view v-review">
+              <small>تقييم Google</small><strong>قهوة الحومة</strong><p>كيفاش كانت التجربة؟</p>
+              <div class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+              <div class="field-mock">أكتب رايك هنا</div><div class="fake-btn">انشر</div>
+            </div>
+            <div class="view v-social">
+              <small>Instagram</small><div class="avatar">ق</div><strong>قهوة الحومة</strong><div class="fake-btn">تابع</div>
+              <div class="grid"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="view v-chat">
+              <small>WhatsApp</small><strong>قهوة الحومة</strong>
+              <p class="msg them">عسلامة، كيفاش نجّمو نعاونوك؟</p><p class="msg me">نحب نحجز طاولة لأربعة</p><div class="field-mock">أكتب ميساج</div>
+            </div>
+            <div class="view v-profile">
+              <small>البروفيل</small><div class="avatar">م</div><strong>مريم</strong><p>مصوّرة</p><div class="fake-btn">سجّل النومرو</div>
+              <div class="row">الموقع</div><div class="row">Instagram</div><div class="row">الإيميل</div>
+            </div>
+          </div></div>
+        </div>
+        <p class="sr" id="status" role="status"></p>
+      </div>
+
+      <div class="features-text">
+        <h2 id="features-title">بطاقة وحدة، تحلّ اللي تحب عليه.</h2>
+        <fieldset class="choices">
+          <legend>اختار، وشوف التليفون شنوّة يعمل:</legend>
+          <button type="button" data-pick="review" aria-pressed="true">تقييم Google</button>
+          <button type="button" data-pick="social" aria-pressed="false">Instagram</button>
+          <button type="button" data-pick="chat" aria-pressed="false">WhatsApp</button>
+          <button type="button" data-pick="profile" aria-pressed="false">البروفيل</button>
+        </fieldset>
+        <dl class="facts">
+          <div><dt>بلا أبليكاسيون</dt><dd>التليفون يقراها وحدو ويحلّ الرابط.</dd></div>
+          <div><dt>بلا باتري</dt><dd>لا شارج ولا خيوط. تاخذ الطاقة من التليفون وقت يقرّب.</dd></div>
+          <div><dt>iPhone و Android</dt><dd>تخدم مع التليفونات اللي فيها NFC.</dd></div>
+        </dl>
+      </div>
     </div>
   </section>
 
   <section class="who" aria-labelledby="who-title">
-    <div class="wrap who-in">
+    <div class="wrap">
       <h2 id="who-title">شكون ينجّم يستعملها؟</h2>
       <dl>
-        <div><dt>قهوة ولا مطعم</dt><dd>المنيو على كل طاولة، وصفحة التقييم بحذا الكاسة</dd></div>
-        <div><dt>حجّام ولا صالون</dt><dd>صور خدمتك على Instagram، والموعد على WhatsApp</dd></div>
-        <div><dt>حانوت</dt><dd>صفحتك على Facebook، الموقع متاعك وأوقات الخدمة</dd></div>
-        <div><dt>تخدم وحدك</dt><dd>البروفيل، النومرو والإيميل في تقريبة وحدة</dd></div>
+        <div class="reveal"><dt>قهوة ولا مطعم</dt><dd>المنيو على كل طاولة، وصفحة التقييم بحذا الكاسة</dd></div>
+        <div class="reveal"><dt>حجّام ولا صالون</dt><dd>صور خدمتك على Instagram، والموعد على WhatsApp</dd></div>
+        <div class="reveal"><dt>حانوت</dt><dd>صفحتك على Facebook، موقعك وأوقات الخدمة</dd></div>
+        <div class="reveal"><dt>تخدم وحدك</dt><dd>البروفيل، النومرو والإيميل في تقريبة وحدة</dd></div>
       </dl>
     </div>
   </section>
 
+  <section class="pricing" id="pricing" aria-labelledby="pricing-title">
+    <div class="wrap">
+      <div>
+        <h2 id="pricing-title">سوم واحد، واضح.</h2>
+        <p class="price"><b id="big-price">25</b><span>دينار<br>للبطاقة ولا الستيكر</span></p>
+        <ul class="included">
+          <li>مبرمجة على الرابط متاعك</li>
+          <li>نجرّبوها قبل ما توصلك</li>
+          <li>التوصيل نتفاهمو عليه على WhatsApp</li>
+        </ul>
+      </div>
+      <form class="calc" id="calc">
+        <h3>قدّاش يلزمك؟</h3>
+        <fieldset class="kinds" id="kinds"><legend>شنوّة تحب؟</legend></fieldset>
+        <div class="qty-line">
+          <span id="calc-label">قدّاش من وحدة؟</span>
+          <div class="stepper" role="group" aria-labelledby="calc-label">
+            <button type="button" data-step="-1" aria-label="نقّص وحدة">−</button>
+            <output id="calc-qty">1</output>
+            <button type="button" data-step="1" aria-label="زيد وحدة">+</button>
+          </div>
+        </div>
+        <p class="total"><span>المجموع</span><output id="calc-total">25 دينار</output></p>
+        <button class="btn" type="submit">زيدها للسلّة</button>
+      </form>
+    </div>
+  </section>
+
   <section class="wrap steps" id="steps" aria-labelledby="steps-title">
-    <h2 id="steps-title">كيفاش تخدم</h2>
+    <h2 id="steps-title">كيفاش تكوموندي</h2>
     <ol>
-      <li><h3>قلّنا شنوّة يتحلّ</h3><p>صفحة التقييم، حساب، موقع، منيو: تبعثلنا الرابط اللي تحب عليه.</p></li>
-      <li><h3>نحضّروهالك</h3><p>نبرمجو البطاقة ولا الستيكر على الرابط متاعك، ونجرّبوه قبل ما يوصلك.</p></li>
-      <li><h3>الحريف يقرّب</h3><p>يقرّب تليفونه، يظهرلو الرابط على الشاشة، ينزل عليه ويتحلّ.</p></li>
+      <li class="reveal"><h3>اختار</h3><p>زيد البطاقات للسلّة، وأكتب الرابط ولا اسم مشروعك.</p></li>
+      <li class="reveal"><h3>ابعث</h3><p>الكوموند تتحضّر وحدها في WhatsApp. إنت تنزل على «ابعث» برك.</p></li>
+      <li class="reveal"><h3>قرّب</h3><p>نبرمجوها، نجرّبوها ونبعثوهالك. تحطّها، وتبدا تخدم.</p></li>
     </ol>
   </section>
 
-  <section class="wrap about" aria-labelledby="about-title">
-    <h2 id="about-title">شكون أحنا</h2>
-    <p>Tapme تعمل حاجة وحدة: تقرّب الحريف من المشروع متاعك. نحضّرو بطاقات وستيكرات NFC لأصحاب الحوانت، القهاوي والناس اللي تخدم وحدها، ونحكيو معاك بالدارجة وبلا كلام تقني.</p>
+  <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+    <div class="wrap">
+      <div>
+        <h2 id="reviews-title">آراء الحرفاء</h2>
+        <p id="reviews-note">هوني ما نحطّو كان آراء حرفاء حقيقيين. شريت من عندنا؟ بلاصة رايك هنا.</p>
+      </div>
+      <div>
+        <ul class="quotes" id="quotes" hidden></ul>
+        <form class="rate" id="rate">
+          <fieldset class="rate-stars">
+            <legend>قدّاش تعطينا؟</legend>
+            <div>
+              <input type="radio" name="stars" id="s5" value="5" required><label for="s5"><span class="sr">5 نجوم</span><svg aria-hidden="true"><use href="#star"/></svg></label>
+              <input type="radio" name="stars" id="s4" value="4"><label for="s4"><span class="sr">4 نجوم</span><svg aria-hidden="true"><use href="#star"/></svg></label>
+              <input type="radio" name="stars" id="s3" value="3"><label for="s3"><span class="sr">3 نجوم</span><svg aria-hidden="true"><use href="#star"/></svg></label>
+              <input type="radio" name="stars" id="s2" value="2"><label for="s2"><span class="sr">زوز نجوم</span><svg aria-hidden="true"><use href="#star"/></svg></label>
+              <input type="radio" name="stars" id="s1" value="1"><label for="s1"><span class="sr">نجمة وحدة</span><svg aria-hidden="true"><use href="#star"/></svg></label>
+            </div>
+          </fieldset>
+          <label for="rate-text">رايك</label>
+          <textarea id="rate-text" name="text" rows="3" required maxlength="600"></textarea>
+          <button class="btn" type="submit">ابعث رايك على WhatsApp</button>
+        </form>
+      </div>
+    </div>
   </section>
 
   <section class="wrap faq" id="faq" aria-labelledby="faq-title">
     <h2 id="faq-title">أسئلة تتسأل برشة</h2>
     <div>
-      <details open><summary>يلزم الحريف يصبّ أبليكاسيون؟</summary><p>لا. التليفون يقرا البطاقة وحدو ويحلّ الرابط في المتصفّح ولا في الأبليكاسيون اللي عندو.</p></details>
+      <details open><summary>كيفاش نخلّص ونستلم؟</summary><p>تبعث الكوموند على WhatsApp، ونأكّدو معاك التوصيل والخلاص قبل ما نبعثو أي حاجة. الموقع ما ياخذ منك حتى معلومة بنكية.</p></details>
       <details><summary>تخدم مع التليفونات الكل؟</summary><p>تخدم مع التليفونات اللي فيها NFC: الـ iPhone من XS و XR ولفوق، وبرشة تليفونات Android. في Android يلزم الـ NFC يكون محلول من الإعدادات. التليفون اللي ما فيهش NFC ما يقراهاش.</p></details>
       <details><summary>وين بالضبط نقرّب التليفون؟</summary><p>في الـ iPhone، الجهة الفوقانية متاع التليفون. في أغلب تليفونات Android، وسط الظهر. والشاشة يلزم تكون شاعلة.</p></details>
-      <details><summary>فيها باتري ولا يلزمها شارج؟</summary><p>لا. البطاقة والستيكر ما فيهمش باتري، ياخذو الطاقة من التليفون وقت يقرّب.</p></details>
+      <details><summary>البطاقة تضمنلي 5 نجوم؟</summary><p>لا. البطاقة تسهّل على الحريف يوصل لصفحة التقييم، أما الراي رايو هو.</p></details>
       <details><summary>يلزم إنترنت؟</summary><p>البطاقة ما يلزمهاش، أما تليفون الحريف يلزمو إنترنت باش يحلّ الصفحة.</p></details>
       <details><summary>الستيكر يتلصق على الحديد؟</summary><p>الحديد يقلّق إشارة الـ NFC. إذا باش تلصّقو على حديد قلّنا من الأول، على خاطر يلزمو نوع خاص.</p></details>
     </div>
   </section>
 
   <section class="contact" id="contact" aria-labelledby="contact-title">
-    <div class="wrap contact-in">
-      <h2 id="contact-title">احكي معانا</h2>
-      <div>
-        <p id="contact-text">معلومات الاتصال باش تكون هنا قريب.</p>
-        <ul id="channels"></ul>
-      </div>
+    <div class="wrap">
+      <h2 id="contact-title">عندك سؤال؟ احكي معانا.</h2>
+      <ul id="channels"></ul>
     </div>
   </section>
 </main>
 
-<footer><div class="wrap"><span dir="ltr">Tapme</span><span>بطاقات وستيكرات NFC</span></div></footer>
+<footer><div class="wrap">
+  <span class="logo" dir="ltr">Tapme</span>
+  <p>بطاقات وستيكرات NFC. Google ماركة متاع Google LLC، و Tapme مشروع مستقل عليها.</p>
+</div></footer>
+
+<dialog class="cart" id="cart" aria-labelledby="cart-title">
+  <div class="cart-head">
+    <h2 id="cart-title">السلّة</h2>
+    <button type="button" class="close" data-close-cart aria-label="سكّر السلّة">×</button>
+  </div>
+  <div class="empty" id="empty">
+    <p>السلّة فارغة.</p>
+    <button type="button" class="btn" data-close-cart>شوف المنتوجات</button>
+  </div>
+  <form id="checkout" novalidate>
+    <ul class="lines" id="lines"></ul>
+    <p class="total"><span>المجموع</span><output id="cart-total"></output></p>
+    <p class="hint">من غير التوصيل. نأكّدوه معاك على WhatsApp.</p>
+    <h3>وين نبعثوها؟</h3>
+    <div class="input"><label for="f-name">الاسم واللقب</label><input id="f-name" name="name" autocomplete="name" required><p class="error" id="f-name-e"></p></div>
+    <div class="input"><label for="f-phone">نومرو التليفون</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required><p class="error" id="f-phone-e"></p></div>
+    <div class="input"><label for="f-gov">الولاية</label><select id="f-gov" name="gov" required><option value="">اختار</option></select><p class="error" id="f-gov-e"></p></div>
+    <div class="input"><label for="f-address">العنوان</label><input id="f-address" name="address" autocomplete="street-address" required><p class="error" id="f-address-e"></p></div>
+    <div class="input"><label for="f-note">تحب تزيد حاجة؟ (موش لازم)</label><textarea id="f-note" name="note" rows="2" maxlength="400"></textarea></div>
+    <button class="btn" type="submit">كمّل الكوموند على WhatsApp</button>
+  </form>
+  <div class="sent" id="sent" hidden>
+    <h3>باقية نزلة وحدة</h3>
+    <p>حلّينالك WhatsApp والكوموند مكتوبة. انزل على «ابعث» باش توصلنا.</p>
+    <a class="btn" id="again" target="_blank" rel="noopener">حلّ WhatsApp مرة أخرى</a>
+    <button type="button" class="link" id="clear">بعثتها، فرّغ السلّة</button>
+    <button type="button" class="link" id="back">نحب نبدّل حاجة</button>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
 </body>
 </html>
