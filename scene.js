@@ -178,6 +178,102 @@ function makeCard(front, back, edge) {
 export const makeProfileCard = () => makeCard(drawProfile, drawBack(INK, YELLOW, "#23173d"), "#35235a");
 export const makeReviewCard = () => makeCard(drawReview, drawBack(YELLOW, INK, "#fcc30a"), "#e9b300");
 
+// بطاقة بتصميم الحريف: كل وجه canvas يتبدّل وقت ما نحبّو
+function makeCustomCard(front, back) {
+  const card = new T.Group();
+  const { w, h, r } = CARD;
+  const inset = 0.012;
+  const edge = new T.MeshPhysicalMaterial({ color: "#fff", roughness: 0.4 });
+  card.add(slab(w, h, r, 0.03, 0.012, edge));
+  const face = roundedFace(w - inset * 2, h - inset * 2, r - inset);
+  const textures = [front, back].map((canvas, i) => {
+    const map = new T.CanvasTexture(canvas);
+    map.colorSpace = T.SRGBColorSpace;
+    map.anisotropy = 8;
+    const side = new T.Mesh(face, new T.MeshPhysicalMaterial({ map, roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.25 }));
+    side.position.z = i ? -0.0285 : 0.0285;
+    side.rotation.y = i ? Math.PI : 0;
+    card.add(side);
+    return map;
+  });
+  const update = (color) => {
+    textures.forEach((map) => (map.needsUpdate = true));
+    edge.color.set(color);
+  };
+  return { card, update };
+}
+
+// معاينة 3D في فضاء الحريف
+export function startViewer({ canvas, front, back, calm }) {
+  const { renderer, scene, camera } = makeStudio(canvas);
+  const { card, update } = makeCustomCard(front, back);
+  card.scale.setScalar(2.6);
+  scene.add(card);
+  let on = false;
+  let raf = 0;
+  let before = 0;
+  let base = 0;
+  let turn = 0;
+  let tilt = 0;
+  let drag = null;
+  const resize = () => {
+    if (!canvas.clientWidth) return;
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
+    camera.aspect = canvas.clientWidth / canvas.clientHeight;
+    camera.updateProjectionMatrix();
+  };
+  new ResizeObserver(resize).observe(canvas);
+  canvas.addEventListener("pointerdown", (e) => {
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener("pointermove", (e) => {
+    if (drag?.id !== e.pointerId) return;
+    turn += (e.clientX - drag.x) * 0.011;
+    tilt = Math.max(-0.9, Math.min(0.9, tilt + (e.clientY - drag.y) * 0.007));
+    Object.assign(drag, { x: e.clientX, y: e.clientY });
+  });
+  const release = () => (drag = null);
+  canvas.addEventListener("pointerup", release);
+  canvas.addEventListener("pointercancel", release);
+
+  function frame(now) {
+    raf = on && !document.hidden ? requestAnimationFrame(frame) : 0;
+    const dt = Math.min((now - before) / 1000, 0.05);
+    before = now;
+    if (!drag) {
+      const k = calm ? 1 : 1 - Math.exp(-dt * 4);
+      turn += (base + Math.round((turn - base) / (Math.PI * 2)) * Math.PI * 2 - turn) * k;
+      tilt += (0 - tilt) * k;
+    }
+    const sway = calm ? 0 : Math.sin(now / 1400);
+    card.rotation.set(tilt - 0.12 + sway * 0.03, turn + 0.32 + sway * 0.12, 0.05);
+    renderer.render(scene, camera);
+  }
+  const wake = () => {
+    if (raf || !on || document.hidden) return;
+    before = performance.now();
+    raf = requestAnimationFrame(frame);
+  };
+  document.addEventListener("visibilitychange", wake);
+  return {
+    update,
+    face(side) {
+      const next = side === "back" ? Math.PI : 0;
+      if (next === base) return;
+      base = next;
+      if (calm) turn = base;
+    },
+    toggle(value) {
+      on = value;
+      resize();
+      wake();
+    },
+  };
+}
+export { makeCustomCard };
+
 export function makeSticker() {
   const group = new T.Group();
   const body = new T.Mesh(new T.CylinderGeometry(1.2, 1.2, 0.035, 96), new T.MeshPhysicalMaterial({ color: "#fff", roughness: 0.35 }));

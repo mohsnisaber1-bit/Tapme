@@ -1,19 +1,14 @@
+import { el, money, findProduct as product, loadCart, saveCart, designOf, designUrl, downloadPicture } from "./shared.js?v=3";
+
 const config = window.TAPME;
 const $ = (selector) => document.querySelector(selector);
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const el = (tag, props = {}, ...children) => {
-  const node = Object.assign(document.createElement(tag), props);
-  node.append(...children);
-  return node;
-};
-const money = (n) => `${n} دينار`;
 const intl = (n) => {
   const digits = n.replace(/\D/g, "").replace(/^00/, "");
   return digits.length === 8 ? `216${digits}` : digits;
 };
 const whatsapp = (message) => `https://wa.me/${intl(config.whatsapp)}?text=${encodeURIComponent(message)}`;
-const product = (id) => config.products.find((p) => p.id === id);
 
 /* ---------- المشهد الثلاثي الأبعاد ---------- */
 
@@ -24,7 +19,7 @@ if (!calm) {
   const chapters = [...document.querySelectorAll(".chapter")];
   // [يبدا يظهر، ظاهر، يبدا يختفي، مختفي]
   const ranges = [[-1, -0.5, 0.07, 0.17], [0.24, 0.33, 0.5, 0.57], [0.68, 0.77, 2, 3]];
-  import("./scene.js?v=2")
+  import("./scene.js?v=3")
     .then(({ startShow }) =>
       startShow({
         section: show,
@@ -62,23 +57,8 @@ const watch = () => document.querySelectorAll(".reveal:not(.in)").forEach((node)
 
 /* ---------- السلّة ---------- */
 
-const KEY = "tapme-cart";
-let cart = {}; // { id: { qty, link } }
-try {
-  for (const [id, line] of Object.entries(JSON.parse(localStorage.getItem(KEY)) || {})) {
-    const qty = Math.min(99, Math.floor(Number(line?.qty)));
-    if (product(id) && qty > 0) cart[id] = { qty, link: String(line.link || "") };
-  }
-} catch {
-  cart = {};
-}
-const save = () => {
-  try {
-    localStorage.setItem(KEY, JSON.stringify(cart));
-  } catch {
-    // المتصفّح مانع التسجيل: السلّة تخدم حتى يتسكّر الموقع
-  }
-};
+let cart = loadCart(); // { id: { qty, link } }
+const save = () => saveCart(cart);
 const total = () => Object.entries(cart).reduce((sum, [id, line]) => sum + product(id).price * line.qty, 0);
 
 const dialog = $("#cart");
@@ -116,8 +96,10 @@ function draw() {
     const li = el("li", {},
       el("img", { src: item.image, alt: "" }),
       el("div", { className: "line-name" }, el("strong", { textContent: item.name }), el("span", { textContent: money(item.price * line.qty) })),
+      ...(item.design ? [el("a", { className: "link edit", href: `design.html#id=${item.design.id}`, textContent: "بدّل التصميم" })] : []),
       el("div", { className: "line-tools" }, stepper(item.name, () => line.qty, (n) => change(id, n)), remove),
-      el("div", { className: "input" }, el("label", { htmlFor: input.id, textContent: item.ask }), input)
+      // عندو رابط في التصميم: الـ QR فيه نفس الرابط، يتبدّل من التصميم برك
+      ...(item.design?.d.text.link ? [] : [el("div", { className: "input" }, el("label", { htmlFor: input.id, textContent: item.ask }), input)])
     );
     li.dataset.id = id;
     return li;
@@ -187,6 +169,8 @@ $("#products").append(...config.products.map((item) => {
   );
 }));
 
+$("#custom-price").textContent = money(config.custom.price);
+
 /* ---------- حساب السوم ---------- */
 
 let calcQty = 1;
@@ -238,6 +222,21 @@ for (const name of Object.keys(checks)) {
   });
 }
 
+const hasImage = (saved) => Boolean(saved.d.logo || saved.d.photo);
+const designLines = (saved) => saved
+  ? [`التصميم: ${designUrl(saved.d)}`, ...(hasImage(saved) ? ["فيه لوغو ولا تصويرة، نبعثهالكم هنا."] : [])]
+  : [];
+function drawSentDesigns() {
+  const list = Object.keys(cart).map(designOf).filter(Boolean);
+  $("#sent-designs").hidden = !list.length;
+  $("#sent-designs p").textContent = list.some(hasImage)
+    ? "تصميمك مكتوب في الميساج كرابط، أما اللوغو والتصاور ما يتعدّاوش فيه. هبّط التصويرة، وابعثها في نفس المحادثة."
+    : "تصميمك في الميساج. تحب تخلّي عندك تصويرة منّو؟";
+  $("#sent-designs div").replaceChildren(...list.map((saved) =>
+    el("button", { type: "button", className: "link", textContent: `هبّط تصويرة «${saved.name}»`, onclick: () => downloadPicture(saved.d, saved.name) })
+  ));
+}
+
 checkout.addEventListener("submit", (e) => {
   e.preventDefault();
   const wrong = Object.keys(checks).filter((name) => !check(name));
@@ -246,6 +245,7 @@ checkout.addEventListener("submit", (e) => {
   const lines = Object.entries(cart).flatMap(([id, { qty, link }]) => [
     `${qty} × ${product(id).name}: ${money(product(id).price * qty)}`,
     ...(link.trim() ? [`${product(id).ask}: ${link.trim()}`] : []),
+    ...designLines(designOf(id)),
   ]);
   const message = [
     "عسلامة Tapme، نحب نكوموندي:", "", ...lines, "",
@@ -255,6 +255,7 @@ checkout.addEventListener("submit", (e) => {
   ].join("\n");
   const url = whatsapp(message);
   $("#again").href = url;
+  drawSentDesigns();
   $("#sent").hidden = false;
   draw();
   $("#again").focus();
@@ -339,3 +340,8 @@ $("#channels").append(...[
 
 watch();
 draw();
+if (location.hash === "#cart") openCart();
+// كي يرجع من فضاء الحريف، ولا يبدّل في نافذة أخرى
+const refresh = () => { cart = loadCart(); draw(); };
+addEventListener("pageshow", (e) => { if (e.persisted) refresh(); });
+addEventListener("storage", refresh);
