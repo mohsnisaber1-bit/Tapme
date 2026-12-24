@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="aeb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صمّم بطاقتك | Tapme</title>
+<meta name="description" content="فضاء الحريف: اختار نموذج، بدّل الألوان والكتيبة، زيد اللوغو متاعك، وشوف بطاقتك 3D قبل ما تشريها.">
+<meta name="theme-color" content="#160d26">
+<link rel="canonical" href="https://mohsnisaber1-bit.github.io/Tapme/design.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mohsnisaber1-bit.github.io/Tapme/design.html">
+<meta property="og:title" content="صمّم بطاقة Tapme متاعك">
+<meta property="og:description" content="اختار نموذج، بدّلو على كيفك، وشوفو 3D.">
+<meta property="og:image" content="https://mohsnisaber1-bit.github.io/Tapme/assets/og.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="fonts.css?v=3">
+<link rel="stylesheet" href="design.css?v=3">
+<script src="config.js?v=3" defer></script>
+<script src="design.js?v=3" type="module"></script>
+</head>
+<body class="studio-page">
+<a class="skip" href="#panel">امشي للأدوات</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="waves" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9.5a4 4 0 0 1 0 5M10.5 6.5a9 9 0 0 1 0 11M15 3.5a14 14 0 0 1 0 17"/></g></symbol>
+  <symbol id="bag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 8h14l-1 12H6zM9 8V7a3 3 0 0 1 6 0v1"/></symbol>
+</svg>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="Tapme، المتجر"><svg aria-hidden="true"><use href="#waves"/></svg><span dir="ltr">Tapme</span></a>
+    <nav aria-label="القائمة"><a href="./#shop">المتجر</a><a href="#mine">تصاميمي</a><a href="./#contact">اتصل بينا</a></nav>
+    <a class="bag" href="./#cart"><svg aria-hidden="true"><use href="#bag"/></svg>السلّة <span class="count" id="count">0</span></a>
+  </div>
+</header>
+
+<main>
+  <noscript><p class="wrap">فضاء الحريف يلزمو JavaScript. كلّمنا على <a href="tel:+21658138975" dir="ltr">+216 58 138 975</a> ونصمّموها معاك.</p></noscript>
+  <div class="wrap studio">
+    <section class="preview" aria-label="بطاقتك">
+      <div class="preview-top">
+        <h1>صمّم بطاقتك</h1>
+        <button type="button" class="link" id="undo" disabled>رجّع خطوة</button>
+      </div>
+      <p class="notice" id="notice" hidden></p>
+      <div class="board">
+        <div class="flat" id="flat">
+          <canvas id="card" tabindex="0" role="application" aria-label="البطاقة. اختار عنصر، وحرّكو بأسهم الكلافيي"></canvas>
+          <span class="guide gx" hidden></span><span class="guide gy" hidden></span>
+          <span class="frame" id="frame" hidden></span>
+        </div>
+        <canvas id="three" hidden aria-label="البطاقة 3D، دوّرها بصبعك" role="img"></canvas>
+      </div>
+      <div class="views">
+        <div class="seg" role="group" aria-label="الوجه"><button type="button" data-side="front" aria-pressed="true">قدّام</button><button type="button" data-side="back" aria-pressed="false">تالي</button></div>
+        <button type="button" class="see" id="see" aria-pressed="false">شوفها 3D</button>
+      </div>
+      <div class="tools" id="tools">
+        <p id="tip">اجبد أي حاجة وين تحب.</p>
+        <div id="selected" hidden>
+          <label for="size" id="size-label">القياس</label>
+          <input type="range" id="size">
+          <button type="button" class="link" id="center">في الوسط</button>
+          <button type="button" class="link" id="hide">خبّيها</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel" aria-label="الأدوات">
+      <div class="tabs" role="tablist" aria-label="شنوّة تحب تبدّل؟">
+        <button role="tab" id="tab-model" aria-controls="p-model" aria-selected="true">النموذج</button>
+        <button role="tab" id="tab-text" aria-controls="p-text" aria-selected="false" tabindex="-1">الكتيبة</button>
+        <button role="tab" id="tab-color" aria-controls="p-color" aria-selected="false" tabindex="-1">الألوان</button>
+        <button role="tab" id="tab-image" aria-controls="p-image" aria-selected="false" tabindex="-1">التصاور</button>
+        <button role="tab" id="tab-link" aria-controls="p-link" aria-selected="false" tabindex="-1">الرابط</button>
+      </div>
+
+      <div role="tabpanel" id="p-model" aria-labelledby="tab-model">
+        <ul class="models" id="models"></ul>
+      </div>
+
+      <div role="tabpanel" id="p-text" aria-labelledby="tab-text" hidden>
+        <fieldset class="fonts" id="fonts"><legend>الخط</legend></fieldset>
+        <div class="input"><label for="t-title">الاسم</label><input id="t-title" data-text="title" maxlength="60" autocomplete="organization"></div>
+        <div class="input"><label for="t-sub">الجملة</label><input id="t-sub" data-text="sub" maxlength="80"></div>
+        <div class="input"><label for="t-tap">كلمة التقريب</label><input id="t-tap" data-text="tap" maxlength="40"></div>
+        <div class="input"><label for="t-info">معلوماتك في الوجه التالي</label><textarea id="t-info" data-text="info" rows="3" maxlength="200"></textarea></div>
+        <fieldset class="toggles" id="toggles"><legend>شنوّة يظهر في البطاقة؟</legend></fieldset>
+      </div>
+
+      <div role="tabpanel" id="p-color" aria-labelledby="tab-color" hidden>
+        <fieldset class="palettes" id="palettes"><legend>ألوان حاضرة</legend></fieldset>
+        <fieldset class="colors"><legend>ولا اختار ألوانك</legend>
+          <div><input type="color" id="c-bg" data-color="bg"><label for="c-bg">الخلفية</label></div>
+          <div><input type="color" id="c-fg" data-color="fg"><label for="c-fg">الكتيبة</label></div>
+          <div><input type="color" id="c-a" data-color="a"><label for="c-a">الرسمة</label></div>
+          <div><input type="color" id="c-b" data-color="b"><label for="c-b">الزينة</label></div>
+        </fieldset>
+        <p class="warn" id="warn" hidden>الكتيبة ما تبانش مليح فوق الخلفية هاذي. <button type="button" class="link" id="fix">صلّح لون الكتيبة</button></p>
+      </div>
+
+      <div role="tabpanel" id="p-image" aria-labelledby="tab-image" hidden>
+        <div class="upload">
+          <h2>اللوغو</h2>
+          <p>أحسن حاجة PNG بخلفية شفّافة.</p>
+          <div class="row-tools">
+            <label class="file"><input type="file" id="f-logo" accept="image/*"><span>اختار اللوغو</span></label>
+            <button type="button" class="link" id="x-logo" hidden>نحّيه</button>
+          </div>
+          <label class="check" id="round-line" hidden><input type="checkbox" id="round"> مدوّر</label>
+        </div>
+        <div class="upload">
+          <h2>تصويرة في الخلفية</h2>
+          <p>تاخذ بلاصة الرسمة في الوجه القدّامي.</p>
+          <div class="row-tools">
+            <label class="file"><input type="file" id="f-photo" accept="image/*"><span>اختار تصويرة</span></label>
+            <button type="button" class="link" id="x-photo" hidden>نحّيها</button>
+          </div>
+          <div id="dim-line" hidden><label for="dim">غطّيها بلون الخلفية</label><input type="range" id="dim" min="0" max="80"></div>
+        </div>
+        <p class="error" id="image-error" role="alert"></p>
+      </div>
+
+      <div role="tabpanel" id="p-link" aria-labelledby="tab-link" hidden>
+        <div class="input"><label for="t-link">الرابط اللي يتحلّ كي يقرّبو</label><input id="t-link" type="url" inputmode="url" dir="ltr" maxlength="300" placeholder="https://"><p class="error" id="link-error"></p></div>
+        <p class="hint">صفحة التقييم على Google، Instagram، المنيو، ولا موقعك. نفس الرابط يتعمل QR في الوجه التالي، للتليفونات اللي ما فيهاش NFC.</p>
+        <label class="check"><input type="checkbox" id="qr-on"> حطّ QR في الوجه التالي</label>
+      </div>
+
+      <div class="buy">
+        <p><strong id="price"></strong><span id="saved" role="status"></span></p>
+        <button type="button" class="btn" id="add">زيدها للسلّة</button>
+      </div>
+      <p class="error" id="add-error" role="alert"></p>
+      <p class="extras"><button type="button" class="link" id="save-picture">هبّط تصويرة</button><button type="button" class="link" id="save-print">هبّط ملفات الطباعة</button></p>
+    </section>
+  </div>
+
+  <section class="mine" id="mine" aria-labelledby="mine-title">
+    <div class="wrap">
+      <div class="head"><h2 id="mine-title">تصاميمي</h2><button type="button" class="btn" id="fresh">تصميم جديد</button></div>
+      <p class="hint" id="mine-note"></p>
+      <ul class="designs" id="designs"></ul>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+</body>
+</html>
