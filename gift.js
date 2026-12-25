@@ -1,5 +1,5 @@
 // صفحة الهدية: تقرا الهدية من الرابط وترسمها. حتى شيء ما يخرج من التليفون.
-import { unpack, clean } from "./gift-codec.js?v=1";
+import { unpack, clean } from "./gift-codec.js?v=2";
 
 const stage = document.getElementById("stage");
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;

@@ -1,5 +1,5 @@
 // صفحة التصاميم: نحضّرو أمثلة حيّة (شوف مثال) — هدايا تجريبية متكوّدة في روابط.
-import { pack, giftLink } from "./gift-codec.js?v=1";
+import { pack, giftLink } from "./gift-codec.js?v=2";
 
 // "تصاور" المثال: مرسومين بالكانفا باش يبقاو خفاف
 const samplePhoto = (emoji, c1, c2) => {

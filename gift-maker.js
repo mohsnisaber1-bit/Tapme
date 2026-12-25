@@ -1,5 +1,5 @@
 // فضاء صنع الهدية: تعمّر، تشوف البريفيو، وتاخو رابط. الكل في المتصفّح، حتى شيء ما يتبعث لسيرفر.
-import { pack, unpack, clean, squeezePhoto, giftLink } from "./gift-codec.js?v=1";
+import { pack, unpack, clean, squeezePhoto, giftLink } from "./gift-codec.js?v=2";
 import qrcode from "./assets/vendor/qr.js";
 
 const $ = (s) => document.querySelector(s);
