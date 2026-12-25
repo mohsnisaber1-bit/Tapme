@@ -274,8 +274,23 @@ function renderRose(root, g) {
       sky.append(f);
     }
   }
-  const stage = el("div");
+  const stage = el("div", { className: "rose-stage" });
   stage.innerHTML = bouquetSVG();
+  // الباقة تذبل وتتلاشى… وترجع تنبت وتتشكل من جديد، على طول
+  if (!calm) {
+    const CYCLE = 15000;
+    const reform = () => {
+      if (!stage.isConnected) return;
+      stage.classList.add("out");
+      setTimeout(() => {
+        if (!stage.isConnected) return;
+        stage.innerHTML = bouquetSVG();
+        stage.classList.remove("out");
+        setTimeout(reform, CYCLE);
+      }, 1400);
+    };
+    setTimeout(reform, CYCLE);
+  }
   const name = el("h1", { className: "rose-name", textContent: g.to || "ليك 🤍" });
   name.style.animationDelay = "2.4s";
   const msg = el("p", { className: "rose-msg", lang: "en" });
