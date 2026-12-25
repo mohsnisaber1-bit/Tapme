@@ -1,0 +1,351 @@
+// صفحة الهدية: تقرا الهدية من الرابط وترسمها. حتى شيء ما يخرج من التليفون.
+import { unpack, clean } from "./gift-codec.js?v=1";
+
+const stage = document.getElementById("stage");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const el = (tag, props = {}, ...children) => {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children);
+  return node;
+};
+const rnd = (a, b) => a + Math.random() * (b - a);
+
+/* ---------- حاجات مشتركة ---------- */
+
+function watchFades(root) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((x) => x.isIntersecting && x.target.classList.add("in"));
+  }, { threshold: 0.25 });
+  root.querySelectorAll(".fade").forEach((x) => io.observe(x));
+}
+
+function polaroids(g) {
+  if (!g.ph.length) return "";
+  const wrap = el("div", { className: "pols" });
+  g.ph.forEach((p, i) => {
+    const fig = el("figure", { className: "pol-card fade" });
+    fig.style.setProperty("--tilt", `${(i % 2 ? 1 : -1) * rnd(1.5, 4)}deg`);
+    fig.append(el("img", { src: p.d, alt: p.c || "تصويرة" }), el("figcaption", { textContent: p.c || "" }));
+    wrap.append(fig);
+  });
+  return wrap;
+}
+
+function letterCard(g) {
+  const card = el("div", { className: "letter" });
+  if (g.to) card.append(el("p", { className: "to", textContent: `إلى ${g.to} 🤍` }));
+  card.append(el("p", { className: "body", textContent: g.msg || "…" }));
+  if (g.from) card.append(el("p", { className: "from", textContent: `— ${g.from}` }));
+  return card;
+}
+
+function rainHearts(host, emojis = ["❤️", "💗", "💘", "✨"]) {
+  if (calm) return;
+  const box = el("div", { className: "hearts" });
+  for (let i = 0; i < 26; i++) {
+    const s = el("span", { textContent: emojis[i % emojis.length] });
+    s.style.cssText = `left:${rnd(0, 96)}%;font-size:${rnd(0.9, 2)}rem;animation-duration:${rnd(2.4, 4.5)}s;animation-delay:${rnd(0, 1.6)}s`;
+    box.append(s);
+  }
+  host.append(box);
+  setTimeout(() => box.remove(), 7000);
+}
+
+/* ---------- 🐱 مكتوب القطّوس ---------- */
+
+const CAT_SVG = `<svg class="cat-svg" viewBox="0 0 200 180" aria-hidden="true">
+<ellipse cx="100" cy="162" rx="52" ry="10" fill="rgb(90 42 64/.12)"/>
+<path d="M148 140 q 34 6 30 -24" stroke="#8a7f98" stroke-width="10" fill="none" stroke-linecap="round"/>
+<g class="ears"><path d="M55 54 L40 12 L84 32 Z" fill="#9c92ab"/><path d="M145 54 L160 12 L116 32 Z" fill="#9c92ab"/>
+<path d="M58 44 L50 22 L76 34 Z" fill="#f4a9c0"/><path d="M142 44 L150 22 L124 34 Z" fill="#f4a9c0"/></g>
+<ellipse cx="100" cy="146" rx="46" ry="26" fill="#9c92ab"/>
+<circle cx="100" cy="86" r="58" fill="#aba1ba"/>
+<g class="happy-eyes" stroke="#2f2440" stroke-width="5.5" fill="none" stroke-linecap="round">
+<path d="M64 84 q 13 -13 26 0"/><path d="M110 84 q 13 -13 26 0"/></g>
+<g class="sad-eyes" stroke="#2f2440" stroke-width="5.5" fill="none" stroke-linecap="round">
+<path d="M64 80 q 13 11 26 3"/><path d="M136 80 q -13 11 -26 3"/>
+<path d="M60 66 q 14 2 24 8" stroke-width="4"/><path d="M140 66 q -14 2 -24 8" stroke-width="4"/></g>
+<g class="tear" fill="#7fc3ff"><path d="M72 96 q -7 12 0 16 q 8 -4 0 -16"/><path d="M128 96 q -7 12 0 16 q 8 -4 0 -16"/></g>
+<circle cx="64" cy="102" r="7" fill="#f4a9c0" opacity=".55"/><circle cx="136" cy="102" r="7" fill="#f4a9c0" opacity=".55"/>
+<path d="M95 97 h10 l-5 7 z" fill="#f46d9b"/>
+<path d="M100 104 v5 M100 109 q -5 7 -12 3 M100 109 q 5 7 12 3" stroke="#2f2440" stroke-width="4" fill="none" stroke-linecap="round"/>
+<g stroke="#6f6480" stroke-width="2.5" stroke-linecap="round"><path d="M36 92 h18 M36 102 l18 4 M164 92 h-18 M164 106 l-18 -4"/></g>
+<ellipse cx="78" cy="164" rx="12" ry="8" fill="#aba1ba"/><ellipse cx="122" cy="164" rx="12" ry="8" fill="#aba1ba"/>
+</svg>`;
+
+function renderCat(root, g) {
+  const scene = el("div", { className: "cat" });
+  const float = el("div", { className: "cat-float", ariaHidden: "true" });
+  if (!calm) for (let i = 0; i < 12; i++) {
+    const s = el("span", { textContent: ["💗", "🤍", "💞", "🐾"][i % 4] });
+    s.style.cssText = `left:${rnd(2, 95)}%;animation-duration:${rnd(9, 18)}s;animation-delay:${rnd(0, 9)}s`;
+    float.append(s);
+  }
+  const cat = el("div", { className: "cat-stage cat-bounce" });
+  cat.innerHTML = CAT_SVG;
+  const svg = cat.firstElementChild;
+  const zone = el("div", { className: "cat-zone" });
+  scene.append(float, cat, zone);
+  root.replaceChildren(scene);
+
+  const intro = () => {
+    const env = el("button", { className: "env-btn", textContent: "💌", ariaLabel: "احلّ المكتوب" });
+    env.onclick = letter;
+    zone.replaceChildren(
+      el("h1", { textContent: g.to ? `يا ${g.to}… القطّوس جابلك مكتوب` : "القطّوس جابلك مكتوب" }),
+      env,
+      el("p", { className: "hint", textContent: "اضغط على المكتوب باش تحلّو" }),
+    );
+  };
+
+  const letter = () => {
+    const card = letterCard(g);
+    const next = el("button", { className: "next", textContent: g.q ? "كمّل 🐾" : "🤍" });
+    next.onclick = g.q ? question : finale;
+    zone.replaceChildren(card, next);
+    requestAnimationFrame(() => card.classList.add("in"));
+    if (!g.q) next.onclick = finale;
+  };
+
+  let noCount = 0;
+  const PLEAS = ["🥺 متأكد؟", "القطّوس بدا يحزن… 😿", "ما تقساش عليه 💔", "راهو يبكي… 🥹", "آخر فرصة… 🙏"];
+  const question = () => {
+    const yes = el("button", { className: "yes-btn", textContent: "نعم 🤍" });
+    const no = el("button", { className: "no-btn", textContent: "لا" });
+    const answers = el("div", { className: "cat-answers" }, yes, no);
+    const plea = el("p", { className: "plea", textContent: "" });
+    zone.replaceChildren(el("h2", { className: "cat-q", textContent: g.q }), answers, plea);
+    yes.onclick = () => { svg.classList.remove("sad", "cry"); finale(true); };
+    no.onclick = () => {
+      noCount++;
+      svg.classList.add(noCount >= 2 ? "cry" : "sad");
+      plea.textContent = PLEAS[Math.min(noCount - 1, PLEAS.length - 1)];
+      yes.style.transform = `scale(${1 + noCount * 0.14})`;
+      no.style.transform = `scale(${Math.max(0.45, 1 - noCount * 0.15)})`;
+      no.style.position = "absolute";
+      no.style.left = `${rnd(8, 70)}%`;
+      no.style.top = `${rnd(-20, 80)}%`;
+    };
+  };
+
+  const finale = (saidYes) => {
+    svg.classList.remove("sad", "cry");
+    rainHearts(scene);
+    zone.replaceChildren(
+      el("h2", { className: "cat-q", textContent: saidYes ? "🎉 قالت نعم! القطّوس يشطح 🐱💃" : "🤍" }),
+      polaroids(g) || el("p", { className: "hint", textContent: "" }),
+      el("p", { className: "plea", textContent: g.from ? `كل هذا من قلب ${g.from} ❤️` : "" }),
+    );
+    watchFades(zone);
+  };
+
+  intro();
+}
+
+/* ---------- 🌌 أكبر من الكون ---------- */
+
+function renderSpace(root, g) {
+  const sp = el("div", { className: "sp" });
+  const canvas = el("canvas", { className: "sp-stars", ariaHidden: "true" });
+  sp.append(canvas);
+
+  const sec = (cls, ...kids) => {
+    const s = el("section", { className: cls });
+    s.append(...kids.filter(Boolean));
+    sp.append(s);
+    return s;
+  };
+  const orb = (cls) => el("div", { className: `orb ${cls} fade`, ariaHidden: "true" });
+
+  const first = sec("",
+    el("h1", { className: "fade", textContent: g.to ? `يا ${g.to}…` : "عندي حاجة نحب نقولهالك…" }),
+    el("p", { className: "dim fade", textContent: "عندي حاجة نحب نوريهالك. اسكرولي معايا 🚀" }),
+  );
+  first.append(el("p", { className: "scroll-hint", textContent: "⌄ اسكرولي للتحت" }));
+
+  sec("", orb("orb-earth"),
+    el("h2", { className: "fade", textContent: "هذي الأرض." }),
+    el("p", { className: "dim fade", textContent: "فيها 8 مليار واحد… أما عينيّ ما يشوفو كان واحد." }),
+    el("p", { className: "num fade", textContent: "8,000,000,000 واحد" }));
+
+  sec("", orb("orb-moon"),
+    el("h2", { className: "fade", textContent: "هذا القمر." }),
+    el("p", { className: "dim fade", textContent: "يقولو عليه بعيد… 384 ألف كيلومتر." }),
+    el("p", { className: "num fade", textContent: "384,400 كم" }));
+
+  sec("", orb("orb-sun"),
+    el("h2", { className: "fade", textContent: "وهذي الشمس." }),
+    el("p", { className: "dim fade", textContent: "150 مليون كيلومتر من هنا، وضوّها يوصلنا في 8 دقايق." }),
+    el("p", { className: "num fade", textContent: "150,000,000 كم" }));
+
+  sec("", el("div", { className: "galaxy fade", ariaHidden: "true" }),
+    el("h2", { className: "fade", textContent: "درب التبّانة، مجرّتنا." }),
+    el("p", { className: "dim fade", textContent: "من طرف لطرف: 100 ألف سنة ضوئية." }),
+    el("p", { className: "num fade", textContent: "100,000 سنة ضوئية" }));
+
+  sec("", el("h2", { className: "fade", textContent: "والكون الكل اللي نجّمو نشوفوه…" }),
+    el("p", { className: "dim fade", textContent: "93 مليار سنة ضوئية. أكبر حاجة يعرفها العلم." }),
+    el("p", { className: "num fade", textContent: "93,000,000,000 سنة ضوئية" }));
+
+  const end = sec("sp-end",
+    el("h2", { className: "fade", textContent: "أما فمّة حاجة أكبر من هذا الكل…" }),
+    el("p", { className: "big fade", textContent: g.to ? `حبّي ليك يا ${g.to}` : "حبّي ليك" }),
+    el("div", { className: "heart-beat fade", textContent: "❤️" }),
+    g.msg ? letterCard(g) : null,
+    polaroids(g) || null,
+  );
+  end.querySelectorAll(".letter").forEach((x) => x.classList.add("in"));
+
+  root.replaceChildren(sp);
+  watchFades(sp);
+  starfield(canvas);
+}
+
+function starfield(canvas) {
+  const ctx = canvas.getContext("2d");
+  const stars = Array.from({ length: 220 }, () => ({
+    x: Math.random(), y: Math.random(), r: rnd(0.4, 1.6), p: rnd(0.05, 0.4), tw: rnd(0, Math.PI * 2),
+  }));
+  let w, h;
+  const size = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    w = canvas.width = innerWidth * dpr;
+    h = canvas.height = innerHeight * dpr;
+  };
+  size();
+  addEventListener("resize", size);
+  const draw = (t) => {
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = "#fff";
+    const scroll = scrollY;
+    for (const s of stars) {
+      const y = ((s.y * h - scroll * s.p) % h + h) % h;
+      ctx.globalAlpha = calm ? 0.7 : 0.35 + 0.55 * Math.abs(Math.sin(t / 900 + s.tw));
+      ctx.beginPath();
+      ctx.arc(s.x * w, y, s.r * (w / innerWidth), 0, 7);
+      ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  };
+  requestAnimationFrame(draw);
+}
+
+/* ---------- 📸 طاولة الذكريات ---------- */
+
+function renderDesk(root, g) {
+  const desk = el("div", { className: "desk" });
+  const head = el("div", { className: "desk-head" },
+    el("h1", { textContent: g.ttl || (g.to ? `ذكرياتنا يا ${g.to} 📸` : "ذكرياتنا 📸") }),
+    el("p", { textContent: g.ph.length ? "اسحب التصاور كيف ما تحب، واضغط على تصويرة باش تقلبها" : "" }),
+  );
+  const board = el("div", { className: "desk-board" });
+  desk.append(head, board);
+
+  const cells = [[6, 18], [52, 16], [28, 34], [8, 52], [54, 50], [30, 66], [10, 76], [56, 72]]
+    .sort(() => Math.random() - 0.5);
+  let top = 10;
+  g.ph.forEach((p, i) => {
+    const pol = el("div", { className: "pol" });
+    pol.style.setProperty("--tilt", `${rnd(-7, 7)}deg`);
+    const [cx, cy] = cells[i % cells.length];
+    pol.style.left = `${cx + rnd(-3, 3)}%`;
+    pol.style.top = `${Math.min(74, cy + rnd(-3, 3))}%`;
+    const inner = el("div", { className: "pol-in" });
+    const front = el("div", { className: "pol-face" },
+      el("img", { src: p.d, alt: p.c || "تصويرة", draggable: false }),
+      el("div", { className: "lbl", textContent: p.c ? "اضغط باش تقرا ⤵" : "" }));
+    const back = el("div", { className: "pol-face pol-back", textContent: p.c || "🤍" });
+    inner.append(front, back);
+    pol.append(inner);
+    board.append(pol);
+
+    // سحب + قلب
+    let sx, sy, ox, oy, moved;
+    pol.addEventListener("pointerdown", (e) => {
+      moved = 0; sx = e.clientX; sy = e.clientY;
+      const r = pol.getBoundingClientRect();
+      const b = board.getBoundingClientRect();
+      ox = r.left - b.left; oy = r.top - b.top;
+      pol.style.zIndex = ++top;
+      pol.setPointerCapture(e.pointerId);
+      const move = (ev) => {
+        const dx = ev.clientX - sx, dy = ev.clientY - sy;
+        moved = Math.max(moved, Math.hypot(dx, dy));
+        pol.style.left = `${ox + dx}px`;
+        pol.style.top = `${oy + dy}px`;
+      };
+      const up = () => {
+        pol.removeEventListener("pointermove", move);
+        pol.removeEventListener("pointerup", up);
+        pol.removeEventListener("pointercancel", up);
+        if (moved < 8) pol.classList.toggle("flip");
+      };
+      pol.addEventListener("pointermove", move);
+      pol.addEventListener("pointerup", up);
+      pol.addEventListener("pointercancel", up);
+    });
+  });
+
+  if (g.msg) {
+    const env = el("button", { className: "desk-env", textContent: "💌 أقرا المكتوب" });
+    env.onclick = () => {
+      const pop = el("div", { className: "desk-pop" });
+      const close = el("button", { className: "desk-close", textContent: "✕", ariaLabel: "سكّر" });
+      pop.append(close, letterCard(g));
+      close.onclick = () => pop.remove();
+      pop.addEventListener("click", (e) => e.target === pop && pop.remove());
+      desk.append(pop);
+      rainHearts(pop);
+    };
+    desk.append(env);
+  }
+  root.replaceChildren(desk);
+}
+
+/* ---------- التشغيل ---------- */
+
+const RENDER = {
+  cat: renderCat,
+  space: renderSpace,
+  desk: renderDesk,
+  museum: async (root, g) => (await import("./gift-museum.js?v=1")).render(root, g),
+};
+
+const render = (g) => (RENDER[g.t] || renderCat)(stage, g);
+
+async function boot() {
+  const hash = location.hash.slice(1);
+
+  if (hash === "preview") {
+    // بريفيو حي داخل فضاء صنع الهدية
+    addEventListener("message", async (e) => {
+      if (e.origin === location.origin && e.data?.type === "gift-preview") render(clean(e.data.gift));
+    });
+    parent.postMessage({ type: "gift-ready" }, location.origin);
+    return;
+  }
+
+  if (!hash) {
+    document.getElementById("boot-text").textContent = "الرابط ناقص… أطلب من صاحبك يبعثلك الرابط الكامل 🤍";
+    document.getElementById("boot-text").className = "err";
+    return;
+  }
+
+  try {
+    const g = clean(await unpack(hash));
+    const boot = document.getElementById("boot");
+    const open = el("button", { className: "open-btn", textContent: "احلّ هديتك 🎁" });
+    open.onclick = () => render(g);
+    boot.replaceChildren(
+      el("div", { className: "boot-gift", ariaHidden: "true", textContent: "🎁" }),
+      el("p", { textContent: g.from ? `هدية ليك من ${g.from}` : "هدية ليك" }),
+      open,
+    );
+  } catch {
+    document.getElementById("boot-text").textContent = "الرابط مش كامل ولا تقصّ في الثنية… أطلب من صاحبك يبعثهولك مرّة أخرى 🤍";
+    document.getElementById("boot-text").className = "err";
+  }
+}
+
+boot();
