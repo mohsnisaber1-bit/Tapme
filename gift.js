@@ -321,6 +321,146 @@ function renderRose(root, g) {
   setTimeout(type, calm ? 400 : 3400);
 }
 
+/* ---------- 💓 قلب ثلاثي الأبعاد ---------- */
+
+function heartParticles(canvas, onFormed) {
+  const ctx = canvas.getContext("2d");
+  const N = 1300;
+  const pts = [];
+  for (let i = 0; i < N; i++) {
+    // منحنى القلب الكلاسيكي + سماكة في العمق
+    const t = Math.random() * Math.PI * 2;
+    const r = Math.pow(Math.random(), 0.45);
+    const hx = 16 * Math.pow(Math.sin(t), 3);
+    const hy = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+    const x = (r * hx) / 17;
+    const y = (r * hy) / 17 + 0.3;
+    const z = (1.05 - r) * (Math.random() * 2 - 1) * 0.55;
+    // البداية: مبعثرين في كرة كبيرة
+    const a = Math.random() * Math.PI * 2;
+    const b = Math.acos(Math.random() * 2 - 1);
+    const R = 1.8 + Math.random() * 0.8;
+    pts.push({
+      x, y, z,
+      sx: R * Math.sin(b) * Math.cos(a), sy: R * Math.sin(b) * Math.sin(a), sz: R * Math.cos(b),
+      delay: Math.random() * 1400, dur: 1500 + Math.random() * 1500,
+      col: Math.random() < 0.16 ? 2 : Math.random() < 0.5 ? 1 : 0,
+      size: 1.4 + Math.random() * 2.5, tw: Math.random() * 7,
+    });
+  }
+  // سبرايتات متوهجة (أسرع من الظل)
+  const sprites = ["#ff2d55", "#ff7a93", "#ffd9e0"].map((cl) => {
+    const c = document.createElement("canvas");
+    c.width = c.height = 64;
+    const g2 = c.getContext("2d");
+    const grad = g2.createRadialGradient(32, 32, 0, 32, 32, 32);
+    grad.addColorStop(0, "#fff");
+    grad.addColorStop(0.25, cl);
+    grad.addColorStop(1, "rgb(255 45 85 / 0)");
+    g2.fillStyle = grad;
+    g2.fillRect(0, 0, 64, 64);
+    return c;
+  });
+
+  let w, h, dpr;
+  const size = () => {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    w = canvas.width = Math.max(1, canvas.clientWidth * dpr);
+    h = canvas.height = Math.max(1, canvas.clientHeight * dpr);
+  };
+  size();
+  addEventListener("resize", size);
+
+  const t0 = performance.now();
+  let formed = false;
+  const ease = (p) => 1 - Math.pow(1 - p, 3);
+  const frame = (now) => {
+    if (!canvas.isConnected) return;
+    const t = calm ? 9000 : now - t0;
+    ctx.clearRect(0, 0, w, h);
+    ctx.globalCompositeOperation = "lighter";
+    const th = calm ? 0.5 : t * 0.00055;
+    const cosT = Math.cos(th), sinT = Math.sin(th);
+    // نبضة مزدوجة كيف القلب الحقيقي
+    const ph = (t % 1300) / 1300;
+    const thump = Math.max(0, Math.sin(ph * Math.PI * 2)) ** 10 + 0.5 * Math.max(0, Math.sin((ph - 0.18) * Math.PI * 2)) ** 10;
+    const S = Math.min(w, h) * 0.3 * (formed && !calm ? 1 + 0.09 * thump : 1);
+    const cx = w / 2, cy = h * 0.38;
+    for (const p of pts) {
+      const k = ease(Math.min(1, Math.max(0, (t - p.delay) / p.dur)));
+      const x = p.sx + (p.x - p.sx) * k;
+      const y = p.sy + (p.y - p.sy) * k;
+      const z = p.sz + (p.z - p.sz) * k;
+      const X = x * cosT + z * sinT;
+      const Z = -x * sinT + z * cosT;
+      const per = 3.2 / (3.2 + Z);
+      const px = cx + X * S * per;
+      const py = cy - y * S * per;
+      const s = p.size * dpr * per * (0.8 + 0.3 * Math.sin(t * 0.003 + p.tw));
+      ctx.globalAlpha = Math.min(1, 0.3 + k * 0.7);
+      ctx.drawImage(sprites[p.col], px - s * 2, py - s * 2, s * 4, s * 4);
+    }
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = "source-over";
+    if (!formed && t > 3300) {
+      formed = true;
+      onFormed();
+    }
+    if (calm && formed) return; // حركة مخففة: يوقف على صورة ثابتة
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+}
+
+function renderHeart(root, g) {
+  const scene = el("div", { className: "hrt" });
+  const sky = el("div", { className: "rose-sky", ariaHidden: "true" });
+  if (!calm) {
+    for (let i = 0; i < 20; i++) {
+      const s = el("span", { className: "tw", textContent: "✦" });
+      s.style.cssText = `left:${rnd(1, 97)}%;top:${rnd(2, 92)}%;font-size:${rnd(0.35, 0.9)}rem;animation-duration:${rnd(1.8, 4.5)}s;animation-delay:${rnd(0, 3)}s`;
+      sky.append(s);
+    }
+    for (let i = 0; i < 8; i++) {
+      const f = el("span", { className: "fall" });
+      f.style.cssText = `left:${rnd(4, 94)}%;animation-duration:${rnd(7, 14)}s;animation-delay:${rnd(0, 9)}s`;
+      sky.append(f);
+    }
+  }
+  const canvas = el("canvas", { className: "hrt-canvas", ariaHidden: "true" });
+  const name = el("h1", { className: "hrt-name", textContent: g.to || "My Girl ❤️" });
+  const msg = el("p", { className: "rose-msg", lang: "en" });
+  const from = el("p", { className: "rose-from", textContent: g.from ? `— ${g.from}` : "" });
+  const zone = el("div", { className: "hrt-zone" }, name, msg);
+  if (g.from) zone.append(from);
+  scene.append(canvas, sky, zone);
+  const pols = polaroids(g);
+  if (pols) scene.append(pols);
+  root.replaceChildren(scene);
+  if (pols) watchFades(scene);
+  mountMusic(scene);
+
+  // كي يكمل القلب يتشكل: الاسم يشعل، وبعد الرسالة تتكتب حرف حرف
+  heartParticles(canvas, () => {
+    name.classList.add("in");
+    const text = g.msg || "";
+    const caret = el("span", { className: "caret", ariaHidden: "true" });
+    msg.append(caret);
+    let i = 0;
+    const type = () => {
+      if (!msg.isConnected) return;
+      if (i < text.length) {
+        caret.before(text[i++]);
+        setTimeout(type, text[i - 1] === "\n" ? 380 : rnd(26, 58));
+      } else {
+        setTimeout(() => caret.remove(), 2500);
+        from.classList.add("in");
+      }
+    };
+    setTimeout(type, 900);
+  });
+}
+
 /* ---------- 📸 طاولة الذكريات ---------- */
 
 function renderDesk(root, g) {
@@ -400,6 +540,7 @@ const RENDER = {
   space: renderSpace,
   desk: renderDesk,
   rose: renderRose,
+  heart: renderHeart,
   museum: async (root, g) => (await import("./gift-museum.js?v=1")).render(root, g),
 };
 
