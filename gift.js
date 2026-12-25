@@ -231,6 +231,80 @@ function starfield(canvas) {
   requestAnimationFrame(draw);
 }
 
+/* ---------- 💐 باقة الورد المضيئة ---------- */
+
+function bouquetSVG() {
+  // (x, y) مركز الوردة، مع تأخيرة البرعم
+  const flowers = [
+    [160, 64, 1.0, 1.5], [96, 104, 0.9, 1.75], [224, 104, 0.9, 1.9],
+    [58, 168, 0.82, 2.1], [262, 168, 0.82, 2.2], [122, 148, 0.86, 1.95], [198, 148, 0.86, 2.05],
+  ];
+  const petal = (cx, cy, s) => Array.from({ length: 6 }, (_, i) =>
+    `<ellipse cx="${cx}" cy="${cy - 13 * s}" rx="${6.4 * s}" ry="${14 * s}" fill="#ffd84f" stroke="#fff3b0" stroke-width="1.2"
+      transform="rotate(${i * 60} ${cx} ${cy})"/>`).join("");
+  const parts = flowers.map(([x, y, s, d], i) => {
+    const midX = 160 + (x - 160) * 0.25;
+    const stem = `<path class="stem" style="animation-delay:${0.15 * i}s" d="M160 324 Q ${midX} ${(y + 324) / 2} ${x} ${y + 12 * s}"/>`;
+    const leafY = (y + 324) / 2 + 20;
+    const leafX = 160 + (x - 160) * 0.45;
+    const leaf = i % 2 === 0 ? `<path class="leaf" style="animation-delay:${0.9 + 0.12 * i}s"
+      d="M${leafX} ${leafY} q ${x < 160 ? -20 : 20} -6 ${x < 160 ? -24 : 24} -22 q 10 16 24 22 z" opacity="0"/>` : "";
+    const flower = `<g class="sway" style="animation-delay:${-i * 0.45}s"><g class="flower" style="animation-delay:${d}s">
+      ${petal(x, y, s)}<circle cx="${x}" cy="${y}" r="${6.4 * s}" fill="#fff7d6"/></g></g>`;
+    return stem + leaf + flower;
+  }).join("");
+  const tie = `<g class="tie"><path d="M160 318 l -26 -14 q -8 16 8 24 z" fill="#ff8fb3"/>
+    <path d="M160 318 l 26 -14 q 8 16 -8 24 z" fill="#ff8fb3"/>
+    <circle cx="160" cy="320" r="7" fill="#ffb3cc"/></g>`;
+  return `<svg class="bouquet" viewBox="0 0 320 345" aria-hidden="true">${parts}${tie}</svg>`;
+}
+
+function renderRose(root, g) {
+  const scene = el("div", { className: "rose" });
+  const sky = el("div", { className: "rose-sky", ariaHidden: "true" });
+  if (!calm) {
+    for (let i = 0; i < 26; i++) {
+      const s = el("span", { className: "tw", textContent: "✦" });
+      s.style.cssText = `left:${rnd(1, 97)}%;top:${rnd(2, 92)}%;font-size:${rnd(0.4, 1)}rem;animation-duration:${rnd(1.8, 4.5)}s;animation-delay:${rnd(0, 3)}s`;
+      sky.append(s);
+    }
+    for (let i = 0; i < 10; i++) {
+      const f = el("span", { className: "fall" });
+      f.style.cssText = `left:${rnd(4, 94)}%;animation-duration:${rnd(6, 13)}s;animation-delay:${rnd(0, 8)}s`;
+      sky.append(f);
+    }
+  }
+  const stage = el("div");
+  stage.innerHTML = bouquetSVG();
+  const name = el("h1", { className: "rose-name", textContent: g.to || "ليك 🤍" });
+  name.style.animationDelay = "2.4s";
+  const msg = el("p", { className: "rose-msg", lang: "en" });
+  const caret = el("span", { className: "caret", ariaHidden: "true" });
+  const from = el("p", { className: "rose-from", textContent: g.from ? `— ${g.from}` : "" });
+  scene.append(sky, stage, name, msg);
+  if (g.from) scene.append(from);
+  const pols = polaroids(g);
+  if (pols) scene.append(pols);
+  root.replaceChildren(scene);
+  if (pols) watchFades(scene);
+
+  // الرسالة تتكتب حرف حرف
+  const text = g.msg || "";
+  msg.append(caret);
+  let i = 0;
+  const type = () => {
+    if (!msg.isConnected) return; // البريفيو بدّل الصفحة
+    if (i < text.length) {
+      caret.before(text[i++]);
+      setTimeout(type, text[i - 1] === "\n" ? 420 : rnd(28, 62));
+    } else {
+      setTimeout(() => caret.remove(), 2500);
+      from.classList.add("in");
+    }
+  };
+  setTimeout(type, calm ? 400 : 3400);
+}
+
 /* ---------- 📸 طاولة الذكريات ---------- */
 
 function renderDesk(root, g) {
@@ -309,6 +383,7 @@ const RENDER = {
   cat: renderCat,
   space: renderSpace,
   desk: renderDesk,
+  rose: renderRose,
   museum: async (root, g) => (await import("./gift-museum.js?v=1")).render(root, g),
 };
 

@@ -26,6 +26,7 @@ const buildSamples = () => {
     { d: samplePhoto("🎂", "#fbc2eb", "#a6c1ee"), c: "عيد ميلادك" },
   ];
   return {
+    rose: { t: "rose", to: "مرام حبّوبي", from: "Yours, forever", msg: "Maram, my love…\nThey say flowers fade. Mine won't — this bouquet blooms from my heart, not from the ground.\nEvery petal is a reason I love you, and I'd still need a thousand more.", ph: [] },
     cat: { t: "cat", to: "أميرة", from: "محسن", q: "تقبلي تكوني معايا للآخر؟ 🥺", msg: "من أول نهار شفتك فيه، عرفت اللي الضحكة هذي باش تبدّلي حياتي.\nكل يوم معاك أحلى من اللي قبلو. 🤍", ph: ph.slice(0, 2) },
     space: { t: "space", to: "أميرة", from: "محسن", msg: "قيس الكون الكل… وحبّي ليك أكبر. هذي مش مبالغة، هذي فيزياء. 🤍", ph: ph.slice(0, 3) },
     desk: { t: "desk", to: "أميرة", from: "محسن", ttl: "طاولة ذكرياتنا", msg: "كل تصويرة من هاذم عندها حكاية، وأحلى حاجة فيهم الكل: اللي إنت فيهم.", ph },

@@ -8,6 +8,7 @@ const MAX_PHOTOS = 8;
 const LINK_SOFT_LIMIT = 60000; // باش الرابط يمشي في ميساج واتساب واحد
 
 const DESIGNS = [
+  { id: "rose", ico: "💐", nm: "باقة الورد" },
   { id: "cat", ico: "🐱", nm: "مكتوب القطّوس", q: true },
   { id: "space", ico: "🌌", nm: "أكبر من الكون" },
   { id: "desk", ico: "📸", nm: "طاولة الذكريات", ttl: true },
