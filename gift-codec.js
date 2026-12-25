@@ -30,6 +30,7 @@ export async function pack(gift) {
 }
 
 export async function unpack(text) {
+  text = String(text).replace(/\s+/g, ""); // مسافات وأسطر تتزاد وقت النسخ؟ ننحيوهم
   const dot = text.indexOf(".");
   if (dot < 0) throw new Error("bad gift");
   const mode = text.slice(0, dot);
