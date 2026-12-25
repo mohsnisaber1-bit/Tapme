@@ -116,6 +116,14 @@ img{display:block;max-width:100%}
 .rose-from.in{opacity:1}
 .rose .pols{z-index:2}
 
+/* ---------- 💓 قلب ثلاثي الأبعاد ---------- */
+.hrt{position:relative;min-height:100svh;background:radial-gradient(ellipse at 50% 120%,#1c0a14 0%,#07040c 55%,#03030a 100%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:1rem;text-align:center;padding:2rem 1.3rem 6svh;overflow:hidden}
+.hrt-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.hrt-zone{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:.9rem;width:100%;max-width:38rem}
+.hrt-name{font-family:Georgia,"Times New Roman",serif;font-style:italic;unicode-bidi:plaintext;font-size:clamp(2rem,9vw,3.4rem);font-weight:700;color:#ffdbe3;text-shadow:0 0 16px rgb(255 77 109/.95),0 0 56px rgb(255 45 85/.55);opacity:0;transform:translateY(16px) scale(.94);transition:opacity 1.3s ease,transform 1.3s cubic-bezier(.2,.8,.2,1)}
+.hrt-name.in{opacity:1;transform:none}
+.hrt .pols{position:relative;z-index:2}
+
 /* ---------- 📸 طاولة الذكريات ---------- */
 .desk{min-height:100svh;overflow:hidden;position:relative;background:radial-gradient(ellipse at 50% -10%,rgb(255 220 160/.16),transparent 55%),repeating-linear-gradient(90deg,#4b3220 0 86px,#543a26 86px 172px),linear-gradient(#46301f,#3a2817);touch-action:none}
 .desk-head{position:relative;z-index:5;text-align:center;padding:1.3rem 1rem .4rem;color:#f3e3c5;pointer-events:none}
