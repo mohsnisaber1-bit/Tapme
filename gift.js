@@ -287,6 +287,7 @@ function renderRose(root, g) {
   if (pols) scene.append(pols);
   root.replaceChildren(scene);
   if (pols) watchFades(scene);
+  mountMusic(scene);
 
   // الرسالة تتكتب حرف حرف
   const text = g.msg || "";
