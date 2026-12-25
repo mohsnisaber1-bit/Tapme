@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="aeb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اصنع هديتك 🎁 | Tapme</title>
+<meta name="description" content="اصنع هدية رقمية مجانية: اكتب كلامك، حط تصاورك، وخوذ رابط خاص تبعثو لإنسان يهمك. بلاش، ومن غير حساب.">
+<meta name="theme-color" content="#160d26">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts.css?v=3">
+<link rel="stylesheet" href="gifts.css?v=1">
+<script src="gift-maker.js?v=2" type="module"></script>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="gifts.html"><span class="gift-mark" aria-hidden="true">🎁</span><span>الهدايا</span></a>
+    <nav aria-label="القائمة">
+      <a href="gifts.html">التصاميم</a>
+      <a href="index.html">متجر <bdi dir="ltr">Tapme</bdi></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap maker" id="main">
+  <div class="panel">
+    <div>
+      <h1 style="font-size:clamp(1.6rem,5vw,2.3rem);font-weight:800">اصنع هديتك 🎁</h1>
+      <p style="color:var(--ink-2)">عمّر، شوف البريفيو، واصنع الرابط. الكل بلاش، وما يتسجّل حتى شيء عندنا: الهدية الكل تسكن في الرابط نفسه.</p>
+    </div>
+
+    <fieldset class="step">
+      <legend>1 · اختار التصميم</legend>
+      <div class="choices" id="choices"></div>
+    </fieldset>
+
+    <fieldset class="step">
+      <legend>2 · أكتب كلامك</legend>
+      <div class="two">
+        <div class="field"><label for="to">اسمو / اسمها (المهدى له)</label><input id="to" maxlength="40" placeholder="مثال: أميرة"></div>
+        <div class="field"><label for="from">اسمك إنت</label><input id="from" maxlength="40" placeholder="مثال: محسن"></div>
+      </div>
+      <div class="field" id="f-q"><label for="q">السؤال (القطّوس يسألو، وفيه أزرار نعم/لا)</label><input id="q" maxlength="120" placeholder="مثال: تقبلي تكوني معايا للآخر؟"></div>
+      <div class="field" id="f-ttl"><label for="ttl">العنوان</label><input id="ttl" maxlength="60" placeholder="مثال: متحف قصّتنا"></div>
+      <div class="field"><label for="msg">المكتوب (رسالتك)</label><textarea id="msg" maxlength="2000" placeholder="أكتب من قلبك… هو/هي باش يقراها في آخر الهدية 🤍"></textarea></div>
+    </fieldset>
+
+    <fieldset class="step">
+      <legend>3 · حط تصاوركم</legend>
+      <p class="note" id="ph-note">حتى 8 تصاور. نصغّروهم وحدنا باش الرابط يبقى خفيف، وتنجم تكتب كلمة تحت كل تصويرة.</p>
+      <div class="photos-list" id="photos"></div>
+      <button type="button" class="add-photos" id="add-photos">📷 زيد تصاور</button>
+      <input type="file" id="file" accept="image/*" multiple hidden>
+    </fieldset>
+
+    <div class="step">
+      <p class="lg">4 · خوذ الرابط</p>
+      <p class="note">الرابط هو الهدية: ابعثو في واتساب ولا وين تحب. اللي عندو الرابط برك ينجم يحلّها.</p>
+      <div class="field"><button type="button" class="btn make-btn" id="make">اصنع الرابط 🎁</button></div>
+      <div class="result" id="result">
+        <p class="ok">✅ هديتك حاضرة!</p>
+        <textarea id="out" readonly aria-label="رابط الهدية"></textarea>
+        <p class="meter" id="meter"></p>
+        <div class="row">
+          <button type="button" class="btn" id="copy">انسخ الرابط</button>
+          <button type="button" class="btn ghost" id="share">ابعثو 📤</button>
+          <a class="btn ghost" id="try" target="_blank" rel="noopener">جرّبو إنت قبل</a>
+        </div>
+        <div class="qr" id="qr" hidden></div>
+      </div>
+      <details style="margin-top:1rem">
+        <summary style="cursor:pointer;font-weight:600">عندك هدية قديمة تحب تبدّل فيها؟</summary>
+        <div class="load-old">
+          <input id="old-link" placeholder="الصق الرابط القديم هنا" aria-label="الرابط القديم">
+          <button type="button" class="btn ghost" id="load-old">حمّلها</button>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <aside class="preview-box" id="preview-box" aria-label="بريفيو الهدية">
+    <button type="button" class="preview-close" id="preview-close" aria-label="سكّر البريفيو">✕</button>
+    <div class="phone"><iframe src="gift.html?v=1#preview" title="بريفيو الهدية" id="frame"></iframe></div>
+    <p class="cap">هكّا باش يشوفها 👀 — جرّب فيها!</p>
+  </aside>
+  <button type="button" class="preview-fab" id="preview-fab">👀 شوف البريفيو</button>
+</main>
+</body>
+</html>
