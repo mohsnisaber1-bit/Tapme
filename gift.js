@@ -234,14 +234,14 @@ function starfield(canvas) {
 /* ---------- 💐 باقة الورد المضيئة ---------- */
 
 function bouquetSVG() {
-  // (x, y) مركز الوردة، مع تأخيرة البرعم
+  // (x, y) مركز الوردة، مع تأخيرة البرعم — ورد أحمر على طبقتين
   const flowers = [
     [160, 64, 1.0, 1.5], [96, 104, 0.9, 1.75], [224, 104, 0.9, 1.9],
     [58, 168, 0.82, 2.1], [262, 168, 0.82, 2.2], [122, 148, 0.86, 1.95], [198, 148, 0.86, 2.05],
   ];
-  const petal = (cx, cy, s) => Array.from({ length: 6 }, (_, i) =>
-    `<ellipse cx="${cx}" cy="${cy - 13 * s}" rx="${6.4 * s}" ry="${14 * s}" fill="#ffd84f" stroke="#fff3b0" stroke-width="1.2"
-      transform="rotate(${i * 60} ${cx} ${cy})"/>`).join("");
+  const ring = (cx, cy, s, n, scale, fill, offset) => Array.from({ length: n }, (_, i) =>
+    `<ellipse cx="${cx}" cy="${cy - 13 * s * scale}" rx="${6.6 * s * scale}" ry="${14 * s * scale}" fill="${fill}" stroke="#ff9fb3" stroke-width="1"
+      transform="rotate(${offset + i * (360 / n)} ${cx} ${cy})"/>`).join("");
   const parts = flowers.map(([x, y, s, d], i) => {
     const midX = 160 + (x - 160) * 0.25;
     const stem = `<path class="stem" style="animation-delay:${0.15 * i}s" d="M160 324 Q ${midX} ${(y + 324) / 2} ${x} ${y + 12 * s}"/>`;
@@ -250,13 +250,110 @@ function bouquetSVG() {
     const leaf = i % 2 === 0 ? `<path class="leaf" style="animation-delay:${0.9 + 0.12 * i}s"
       d="M${leafX} ${leafY} q ${x < 160 ? -20 : 20} -6 ${x < 160 ? -24 : 24} -22 q 10 16 24 22 z" opacity="0"/>` : "";
     const flower = `<g class="sway" style="animation-delay:${-i * 0.45}s"><g class="flower" style="animation-delay:${d}s">
-      ${petal(x, y, s)}<circle cx="${x}" cy="${y}" r="${6.4 * s}" fill="#fff7d6"/></g></g>`;
+      ${ring(x, y, s, 6, 1, "#e62e4d", 0)}${ring(x, y, s, 5, 0.62, "#ff6b85", 36)}
+      <circle cx="${x}" cy="${y}" r="${5.6 * s}" fill="#ffd9a8"/></g></g>`;
     return stem + leaf + flower;
   }).join("");
-  const tie = `<g class="tie"><path d="M160 318 l -26 -14 q -8 16 8 24 z" fill="#ff8fb3"/>
-    <path d="M160 318 l 26 -14 q 8 16 -8 24 z" fill="#ff8fb3"/>
-    <circle cx="160" cy="320" r="7" fill="#ffb3cc"/></g>`;
+  const tie = `<g class="tie"><path d="M160 318 l -26 -14 q -8 16 8 24 z" fill="#ffd84f"/>
+    <path d="M160 318 l 26 -14 q 8 16 -8 24 z" fill="#ffd84f"/>
+    <circle cx="160" cy="320" r="7" fill="#ffe9a8"/></g>`;
   return `<svg class="bouquet" viewBox="0 0 320 345" aria-hidden="true">${parts}${tie}</svg>`;
+}
+
+/* موسيقى هادئة مولّدة بالـ WebAudio: حتى ملف ما يتصبّ، وما تثقّلش الرابط */
+let musicBox = null;
+function calmMusic() {
+  if (musicBox) return musicBox;
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  const ctx = new AC();
+  const master = ctx.createGain();
+  master.gain.value = 0.13;
+  master.connect(ctx.destination);
+
+  // صدى ناعم باش الصوت يولي رحب
+  const delay = ctx.createDelay(1);
+  delay.delayTime.value = 0.46;
+  const feedback = ctx.createGain();
+  feedback.gain.value = 0.4;
+  const damp = ctx.createBiquadFilter();
+  damp.type = "lowpass";
+  damp.frequency.value = 1500;
+  delay.connect(damp);
+  damp.connect(feedback);
+  feedback.connect(delay);
+  const wet = ctx.createGain();
+  wet.gain.value = 0.5;
+  delay.connect(wet);
+  wet.connect(master);
+  const bus = ctx.createGain();
+  bus.connect(master);
+  bus.connect(delay);
+
+  // بساط خلفي هادئ (دو + صول)
+  const padFilter = ctx.createBiquadFilter();
+  padFilter.type = "lowpass";
+  padFilter.frequency.value = 420;
+  const padGain = ctx.createGain();
+  padGain.gain.value = 0.045;
+  padFilter.connect(padGain);
+  padGain.connect(master);
+  for (const f of [130.81, 196.0]) {
+    const o = ctx.createOscillator();
+    o.type = "sine";
+    o.frequency.value = f;
+    o.connect(padFilter);
+    o.start();
+  }
+
+  // نغمات بيانو خفاف على سلم خماسي
+  const SCALE = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 587.33, 659.25];
+  let step = 3;
+  let alive = true;
+  const note = () => {
+    if (!alive) return;
+    if (ctx.state === "running") {
+      step = Math.max(0, Math.min(SCALE.length - 1, step + Math.round(rnd(-2.2, 2.2))));
+      const t = ctx.currentTime;
+      const o = ctx.createOscillator();
+      o.type = "triangle";
+      o.frequency.value = SCALE[step];
+      const gn = ctx.createGain();
+      gn.gain.setValueAtTime(0, t);
+      gn.gain.linearRampToValueAtTime(rnd(0.05, 0.1), t + 0.08);
+      gn.gain.exponentialRampToValueAtTime(0.0001, t + rnd(2.2, 3.2));
+      o.connect(gn);
+      gn.connect(bus);
+      o.start(t);
+      o.stop(t + 3.4);
+    }
+    setTimeout(note, rnd(750, 1900));
+  };
+  note();
+
+  musicBox = {
+    ctx,
+    get on() { return ctx.state === "running"; },
+    async toggle() { return ctx.state === "running" ? ctx.suspend() : ctx.resume(); },
+    kill() { alive = false; ctx.close().catch(() => {}); musicBox = null; },
+  };
+  return musicBox;
+}
+
+function mountMusic(scene) {
+  const music = calmMusic();
+  if (!music) return;
+  const btn = el("button", { className: "music-btn", type: "button", ariaLabel: "الموسيقى" });
+  const paint = () => { btn.textContent = music.on ? "🔊" : "🔇"; };
+  btn.onclick = async () => { await music.toggle(); paint(); };
+  // نحاولو نشغلوها طول (الضغطة على «احلّ هديتك» تسمحلنا)
+  music.ctx.resume().finally(paint);
+  paint();
+  scene.append(btn);
+  // كان تبدلت الصفحة (بريفيو)، نوقفو الصوت
+  const watch = setInterval(() => {
+    if (!scene.isConnected) { clearInterval(watch); music.kill(); }
+  }, 800);
 }
 
 function renderRose(root, g) {
@@ -384,8 +481,10 @@ function heartParticles(canvas, onFormed) {
     // نبضة مزدوجة كيف القلب الحقيقي
     const ph = (t % 1300) / 1300;
     const thump = Math.max(0, Math.sin(ph * Math.PI * 2)) ** 10 + 0.5 * Math.max(0, Math.sin((ph - 0.18) * Math.PI * 2)) ** 10;
-    const S = Math.min(w, h) * 0.3 * (formed && !calm ? 1 + 0.09 * thump : 1);
-    const cx = w / 2, cy = h * 0.38;
+    // بعد ما يكمل يتشكل: يصغر شوية ويطلع للفوق باش يخلي بلاصة للكلام
+    const settle = ease(Math.min(1, Math.max(0, (t - 3600) / 1400)));
+    const S = Math.min(w, h) * 0.3 * (1 - 0.3 * settle) * (formed && !calm ? 1 + 0.09 * thump : 1);
+    const cx = w / 2, cy = h * (0.38 - 0.145 * settle);
     for (const p of pts) {
       const k = ease(Math.min(1, Math.max(0, (t - p.delay) / p.dur)));
       const x = p.sx + (p.x - p.sx) * k;
