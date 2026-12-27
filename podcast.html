@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>قلبي في تونس | بودكاست على الحب بالدارجة — الحلقة 1</title>
-<meta name="description" content="بودكاست «قلبي في تونس»: الحلقة الأولى على الحب في تونس، من جوابات زمان لميساجات الليل. 6 دقايق بالدارجة التونسية، مع الكلام مكتوب.">
+<title>قلبي في تونس | بودكاست على الحب بالدارجة</title>
+<meta name="description" content="بودكاست «قلبي في تونس»: الحب في تونس بالدارجة. الحلقة 1: من جوابات زمان لميساجات الليل. الحلقة 2: حب اللي مشى وما رجعش.">
 <meta name="theme-color" content="#160d26">
-<meta property="og:type" content="article">
-<meta property="og:title" content="قلبي في تونس — الحلقة 1: الحب في تونس">
-<meta property="og:description" content="من جوابات زمان لميساجات الليل. بودكاست بالدارجة التونسية، 6 دقايق.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="قلبي في تونس — بودكاست على الحب بالدارجة">
+<meta property="og:description" content="حلقة 1: الحب في تونس. حلقة 2: حب اللي مشى وما رجعش. 6 دقايق لكل حلقة.">
 <meta property="og:image" content="assets/podcast-cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -40,18 +40,22 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hero{background:var(--night);color:#fff;padding-bottom:3rem;position:relative;overflow:clip}
 .hero::after{content:"";position:absolute;inset-inline-start:-15%;top:-40%;width:60%;height:120%;
   background:radial-gradient(circle,rgb(194 24 91/.5),transparent 65%);filter:blur(20px);pointer-events:none}
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;padding-top:1.6rem;position:relative;z-index:2}
+.tabs button{border:1px solid rgb(255 255 255/.22);background:rgb(255 255 255/.06);color:#fff;
+  border-radius:999px;padding:.45rem 1.05rem;font-size:.9rem;font-weight:600;transition:background .2s,color .2s,border-color .2s}
+.tabs button:hover{border-color:var(--yellow)}
+.tabs button[aria-selected="true"]{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(1.5rem,4vw,3rem);align-items:center;position:relative;z-index:1}
 .cover{margin:0;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -18px rgb(0 0 0/.7);aspect-ratio:1;background:#241533}
 .cover img{width:100%;height:100%;object-fit:cover;display:block}
 .tag{display:inline-flex;align-items:center;gap:.45rem;background:rgb(255 201 21/.14);color:var(--yellow);
   border:1px solid rgb(255 201 21/.35);border-radius:999px;padding:.25rem .85rem;font-size:.85rem;font-weight:600}
 .hero h1{font-size:clamp(1.9rem,4.4vw,3.2rem);margin:.7rem 0 .5rem}
-.hero .sub{color:rgb(255 255 255/.75);font-size:1.05rem;max-width:34ch}
+.hero .sub{color:rgb(255 255 255/.75);font-size:1.05rem;max-width:38ch}
 .meta{display:flex;flex-wrap:wrap;gap:.5rem 1.1rem;margin-top:1.1rem;color:rgb(255 255 255/.62);font-size:.9rem}
 .meta span{display:inline-flex;align-items:center;gap:.4rem}
 .meta b{color:#fff;font-weight:600}
 
-/* المشغّل */
 .player{margin-top:1.6rem;background:rgb(255 255 255/.06);border:1px solid rgb(255 255 255/.14);
   border-radius:18px;padding:1rem 1.1rem;backdrop-filter:blur(6px)}
 .controls{display:flex;align-items:center;gap:.7rem}
@@ -77,6 +81,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .track input::-webkit-slider-thumb{-webkit-appearance:none;width:1.05rem;height:1.05rem;border-radius:50%;
   background:#fff;border:0;margin-top:-.28rem;box-shadow:0 2px 8px rgb(0 0 0/.5)}
 .track input::-moz-range-thumb{width:1.05rem;height:1.05rem;border:0;border-radius:50%;background:#fff}
+.dl{display:inline-flex;gap:.4rem;align-items:center;margin-top:.9rem;font-size:.85rem;color:rgb(255 255 255/.7);text-decoration:none}
+.dl:hover{color:var(--yellow)}
 
 main{padding-block:3.2rem 4rem}
 .grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,2.6rem);align-items:start}
@@ -133,17 +139,18 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;
 </header>
 
 <section class="hero">
-  <div class="wrap">
-    <figure class="cover">
-      <img src="assets/podcast-cover.jpg" width="1400" height="1400" alt="غلاف الحلقة: زقاق تونسي قديم وفانوس على شكل قلب" fetchpriority="high">
-    </figure>
+  <div class="wrap" style="display:block">
+    <div class="tabs" role="tablist" aria-label="الحلقات" id="tabs"></div>
+  </div>
+  <div class="wrap" style="margin-top:1.4rem">
+    <figure class="cover"><img id="cover" src="assets/podcast-cover.jpg" width="1400" height="1400" alt="" fetchpriority="high"></figure>
     <div>
-      <span class="tag">بودكاست · حلقة 1</span>
-      <h1>الحب في تونس: من جوابات زمان لميساجات الليل</h1>
-      <p class="sub">حكاية كل واحد فينا يعرفها ويعمل روحو ما يعرفهاش. بالدارجة، بلا فلترة، وبشوية ضحك.</p>
+      <span class="tag" id="epTag">بودكاست · حلقة 1</span>
+      <h1 id="epTitle">الحب في تونس: من جوابات زمان لميساجات الليل</h1>
+      <p class="sub" id="epSub">حكاية كل واحد فينا يعرفها ويعمل روحو ما يعرفهاش. بالدارجة، بلا فلترة، وبشوية ضحك.</p>
       <p class="meta">
         <span>🎙️ <b>مذيع واحد</b></span>
-        <span>⏱️ <b>6:09</b> دقايق</span>
+        <span>⏱️ <b id="epDur">6:09</b> دقايق</span>
         <span>🗣️ بالدارجة التونسية</span>
       </p>
 
@@ -166,6 +173,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;
           <input id="seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="وين وصلت في الحلقة" style="--p:0%">
         </div>
         <audio id="audio" src="assets/podcast/ep1.mp3" preload="metadata"></audio>
+        <a class="dl" id="dl" href="assets/podcast/ep1.mp3" download>⤓ حمّل الحلقة (MP3)</a>
       </div>
     </div>
   </div>
@@ -175,22 +183,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;
   <div class="grid">
     <div class="card">
       <h2>وين تحب تسمع؟</h2>
-      <ol class="chapters" id="chapters">
-        <li><button type="button" data-at="0"><span class="num">0:00</span><span class="t">البداية: التونسي يحب، أما يستحي</span></button></li>
-        <li><button type="button" data-at="69.3"><span class="num">1:09</span><span class="t">زمان: الجواب، العرض، والفاتحة</span></button></li>
-        <li><button type="button" data-at="155.3"><span class="num">2:35</span><span class="t">الأمثال، والطياب، والكلام اللي ما يتقالش</span></button></li>
-        <li><button type="button" data-at="229"><span class="num">3:49</span><span class="t">توّا: ستوري، هجرة، وسوم العرس</span></button></li>
-        <li><button type="button" data-at="308.7"><span class="num">5:09</span><span class="t">الخاتمة: صغير في الكلام، كبير في الأفعال</span></button></li>
-      </ol>
+      <ol class="chapters" id="chapters"></ol>
     </div>
-
     <aside class="note">
       <h2>على شنوّة نحكيو؟</h2>
-      <p>الحب في تونس ماهوش حكاية شاشة. هو مطبخ، وقهوة سخونة، وميساج في الليل تتفرّج فيه عشرين مرة قبل ما تكتب «آكي».</p>
-      <p>في الحلقة: كيفاش كان الحب يمشي بالترتيب (العرض، الفاتحة، العرس)، وعلاش ولّى اليوم يمشي بستوري وهجرة وسوم عرس.</p>
+      <div id="noteBody"></div>
       <div class="teaser">
         <span class="k">الحلقة الجاية</span>
-        <strong>حب الأم، وحب الجدة، وحب اللي مشى وما رجعش.</strong>
+        <strong id="teaser"></strong>
       </div>
     </aside>
   </div>
@@ -198,61 +198,136 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;
   <section class="transcript">
     <h2>الكلام الكل، مكتوب</h2>
     <p class="lede">كان تحب تقرا وإنت تسمع، ولا تحب تبعت جزء لواحد — هوني الكلام الكل.</p>
-
-    <section class="part" data-from="0" data-to="69.3">
-      <div class="head"><h3>البداية</h3><span class="at">0:00</span></div>
-      <p>أهلاً بيك، أهلاً بيك في «قلبي في تونس»، بودكاست على الحب، أما بالدارجة، بلا فلترة وبلا كلام منقّح.</p>
-      <p>أنا مذيعك، وحلقتنا الأولى عنوانها: «الحب في تونس، من جوابات زمان لميساجات الليل».</p>
-      <p>قبل ما نبداو، خليني نقولك حاجة: التونسي يحب. والله يحب. أما كلمة «نحبّك» عندو غالية، ما يقولوهاش كيما يقول «صباح الخير». مرة في العمر، ولا مرة في العشرة، ولا أحياناً ما يقولوهاش أبداً، ويخلّي الأفعال تحكي بلاصتو.</p>
-      <p>وإنت، آخر مرة قلت فيها «نحبّك» لشكون كانت؟ خلّي، ما تجاوبش. خلّينا نكملو الحكاية وإنت تسمع.</p>
-      <p>خاطر الحب في تونس ماهوش حكاية شاشة. هو حكاية مطبخ، وحكاية كرهبة قديمة، وحكاية ميساج في الليل تتفرّج فيه عشرين مرة قبل ما تكتب «آكي». حكاية عايلة، وجيران، وحومة كاملة عندها رأي. يعني حب عندو شهود. وهاكا علاش صعيب، وهاكا علاش زوين زادة.</p>
-    </section>
-
-    <section class="part" data-from="69.3" data-to="155.3">
-      <div class="head"><h3>زمان: الجواب والفاتحة</h3><span class="at">1:09</span></div>
-      <p>نبداو من زمان، خاطر الحب ما بداش اليوم.</p>
-      <p>زمان، ما كانش لا فيسبوك لا إنستغرام لا واتساب. كان الورق المسطّر، والقلم، وكان «الجواب». والجواب كان حاجة كبيرة: يتقرا في السر، ويتخبّى تحت الفراش، ومرات يتقرا بصوت واطي على خوك الصغير باش يفسّرهالك.</p>
-      <p>الحب كان يمشي بالترتيب: العرض، بعد الفاتحة، بعد الخطبة، بعد العرس. وكي تحب مرا، ما تروحش ليها إنت. يروح والدك، ولا عمك، ولا شيخ الحومة. والمرا؟ تشوفو من الشيش، ولا من السطوح، ولا في عرس، ويتبادلو نظرة كيما يتبادلو زوز بوليسيين إشارات.</p>
-      <p>وفي الوسط، الجهاز والصداق والفاتحة، والجيران اللي يعرفو كل شي قبل ما يعرفو هوما رواحهم. الحب كان فيه برشة شهود، وشوية ورق، وبرشة صبر.</p>
-      <p>أما كان فيه زادة الأغاني. صليحة، والهادي الجويني، ومحمد الجموسي، ونعمة تقول «على بابي واقف قمري». وقتها الحب كان يتقال بالعود وبالطار، ماهوش بالستاتوس. الواحد ما كانش يكتب، كان يغنّي. وإن ما كانش يعرف يغنّي، كان يخلّي الراديو يغنّي بلاصتو، ويقعد يتفرّج في السقف.</p>
-    </section>
-
-    <section class="part" data-from="155.3" data-to="229">
-      <div class="head"><h3>الأمثال والطياب</h3><span class="at">2:35</span></div>
-      <p>بعد، جاء وقت الأمثال، والماكلة، والكلام اللي ما يتقالش.</p>
-      <p>في تونس، الحب ما يتقالش ديما بالكلام. يتقال بطبخة: «طبختلك براك، خاطر نحبّك». يتقال بقهوة تجيك سخونة، وبماء بارد في الصيف، وبـ«تغدّى قبل ما تمشي». ويتقال بكلمة صغيرة كي «ربي يخليك ليّا»، ولا «تسوى الدنيا وما فيها»، ولا «نموت عليك» اللي تتقال في نص الليل، ومرات تتقال لصاحبك على طاولة القهوة، ما تتقالش للي تحب.</p>
-      <p>والأمثال؟ الأمثال تقول الحقيقة بلا ما تجرح. يقولوا: «اللي يحبّك يخاف عليك». ويقولوا: «ما يحس بالجمرة كان اللي يعفس عليها». ويقولوا كلمة كبيرة: «الحب أعمى، أما الجيران يشوفو». وهاكي معلومة مهمة، خاطر في تونس الجيران يشوفو أكثر من العايلة.</p>
-      <p>وفي وسط هذا الكل، الحب يبدا بضحكة. يبدا بقهوة، ويكمل بكسكسي، ويسالي بـ... والله ما نحب نقول. كل واحد يعرف نهايتو.</p>
-    </section>
-
-    <section class="part" data-from="229" data-to="308.7">
-      <div class="head"><h3>توّا</h3><span class="at">3:49</span></div>
-      <p>أما توّا، الحكاية تبدّلت. ولا لا؟</p>
-      <p>ولّى عندنا إنستغرام، وولّى عندنا «ستوري» تبعثها في الليل وإنت عارف إنها موجهة لواحد برك، و«لايك» عندو معنى أكبر من كلمة. الميساج ولّى سريع، أما القلب بقى بطيء، وهاكا المشكل.</p>
-      <p>الحب توّا يمشي بعيد: واحد في تونس، وواحد في فرنسا ولا في الخليج ولا في ألمانيا. علاقة كاملة في شاشة، وفيديو في الليل، وصوت مقطّع، ووعد «نرجع في الصيف». مرات يرجع، ومرات ينسى، ومرات يرجع ويقولك: «تغيّرت».</p>
-      <p>وفي تونس، زيد على هذا، سوم العرس: الجهاز، والصداق، والكرة، والماشة، والقاعة، والتصاور. الحب هنا يتزاد عليه مشروع كامل. وبرشة شباب يقولولك: «نحب، أما ما نجّمش». وهاكا الحب يتأجّل، ويقعد يتفرّج في السنين وهي تعدّي.</p>
-      <p>وزيد الطلاق، اللي ولّى حكاية عادية في الحومة، والعلاقات اللي توفى بسرعة، والناس اللي تحب مرتين وتخاف من الثالثة. كل هذا حق، وما يلزمش نخبّيوه.</p>
-    </section>
-
-    <section class="part" data-from="308.7" data-to="400">
-      <div class="head"><h3>الخاتمة</h3><span class="at">5:09</span></div>
-      <p>نوفى، ونحكيو الكلمة الأخيرة.</p>
-      <p>الحب في تونس صغير في الكلام، كبير في الأفعال. ما يقولولكش «نحبّك» برشة، أما يجيبولك دوا وقت تمرض، ويقعدو معاك كي تكون تعبان، ويضحكو على غلطاتك قدام الناس ويسامحوها في السر.</p>
-      <p>يعني، إذا إنت في تونس وتحب واحد ولا واحدة، ما تستناش كلام كبير. قول حاجة صغيرة. بعث ميساج. جيب قهوة. إمشي معاها شوية طريق زايد. خاطر الحب هنا ما يتقاسش بالكلمات، يتقاس بالساعات اللي تعطيها بلا ما تحسب.</p>
-      <p>وأنا، في حلقتنا الجاية، باش نحكيو على حب من نوع آخر: حب الأم، وحب الجدة، وحب اللي مشى وما رجعش. حتى واحد ما يبكي، والله... خلّي، يمكن شوية.</p>
-      <p>شكراً على السمع، وإن تحب الحلقة، بعثها لواحد تحبّو. حتى هو يستحق يسمعها. في أمان الله.</p>
-    </section>
+    <div id="parts"></div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
     <span>قلبي في تونس — بودكاست من <a href="index.html">Tapme</a>. الكلام بالدارجة، والصوت مصنوع بالذكاء الاصطناعي.</span>
-    <a href="assets/podcast/ep1.mp3" download>حمّل الحلقة (MP3)</a>
+    <a href="index.html#shop">شوف بطاقات Tapme</a>
   </div>
 </footer>
 
 <script>
+var EPISODES = [
+  {
+    id: "ep1",
+    num: 1,
+    title: "الحب في تونس: من جوابات زمان لميساجات الليل",
+    sub: "حكاية كل واحد فينا يعرفها ويعمل روحو ما يعرفهاش. بالدارجة، بلا فلترة، وبشوية ضحك.",
+    cover: "assets/podcast-cover.jpg",
+    coverAlt: "غلاف الحلقة 1: زقاق تونسي قديم وفانوس على شكل قلب",
+    src: "assets/podcast/ep1.mp3",
+    dur: "6:09",
+    chapters: [
+      { at: 0,     label: "0:00", t: "البداية: التونسي يحب، أما يستحي" },
+      { at: 69.3,  label: "1:09", t: "زمان: الجواب، العرض، والفاتحة" },
+      { at: 155.3, label: "2:35", t: "الأمثال، والطياب، والكلام اللي ما يتقالش" },
+      { at: 229,   label: "3:49", t: "توّا: ستوري، هجرة، وسوم العرس" },
+      { at: 308.7, label: "5:09", t: "الخاتمة: صغير في الكلام، كبير في الأفعال" }
+    ],
+    note: [
+      "الحب في تونس ماهوش حكاية شاشة. هو مطبخ، وقهوة سخونة، وميساج في الليل تتفرّج فيه عشرين مرة قبل ما تكتب «آكي».",
+      "في الحلقة: كيفاش كان الحب يمشي بالترتيب (العرض، الفاتحة، العرس)، وعلاش ولّى اليوم يمشي بستوري وهجرة وسوم عرس."
+    ],
+    teaser: "حب اللي مشى وما رجعش — الحلقة 2.",
+    transcript: [
+      { from: 0, to: 69.3, at: "0:00", title: "البداية", p: [
+        "أهلاً بيك، أهلاً بيك في «قلبي في تونس»، بودكاست على الحب، أما بالدارجة، بلا فلترة وبلا كلام منقّح.",
+        "أنا مذيعك، وحلقتنا الأولى عنوانها: «الحب في تونس، من جوابات زمان لميساجات الليل».",
+        "قبل ما نبداو، خليني نقولك حاجة: التونسي يحب. والله يحب. أما كلمة «نحبّك» عندو غالية، ما يقولوهاش كيما يقول «صباح الخير». مرة في العمر، ولا مرة في العشرة، ولا أحياناً ما يقولوهاش أبداً، ويخلّي الأفعال تحكي بلاصتو.",
+        "وإنت، آخر مرة قلت فيها «نحبّك» لشكون كانت؟ خلّي، ما تجاوبش. خلّينا نكملو الحكاية وإنت تسمع.",
+        "خاطر الحب في تونس ماهوش حكاية شاشة. هو حكاية مطبخ، وحكاية كرهبة قديمة، وحكاية ميساج في الليل تتفرّج فيه عشرين مرة قبل ما تكتب «آكي». حكاية عايلة، وجيران، وحومة كاملة عندها رأي. يعني حب عندو شهود. وهاكا علاش صعيب، وهاكا علاش زوين زادة."
+      ]},
+      { from: 69.3, to: 155.3, at: "1:09", title: "زمان: الجواب والفاتحة", p: [
+        "نبداو من زمان، خاطر الحب ما بداش اليوم.",
+        "زمان، ما كانش لا فيسبوك لا إنستغرام لا واتساب. كان الورق المسطّر، والقلم، وكان «الجواب». والجواب كان حاجة كبيرة: يتقرا في السر، ويتخبّى تحت الفراش، ومرات يتقرا بصوت واطي على خوك الصغير باش يفسّرهالك.",
+        "الحب كان يمشي بالترتيب: العرض، بعد الفاتحة، بعد الخطبة، بعد العرس. وكي تحب مرا، ما تروحش ليها إنت. يروح والدك، ولا عمك، ولا شيخ الحومة. والمرا؟ تشوفو من الشيش، ولا من السطوح، ولا في عرس، ويتبادلو نظرة كيما يتبادلو زوز بوليسيين إشارات.",
+        "وفي الوسط، الجهاز والصداق والفاتحة، والجيران اللي يعرفو كل شي قبل ما يعرفو هوما رواحهم. الحب كان فيه برشة شهود، وشوية ورق، وبرشة صبر.",
+        "أما كان فيه زادة الأغاني. صليحة، والهادي الجويني، ومحمد الجموسي، ونعمة تقول «على بابي واقف قمري». وقتها الحب كان يتقال بالعود وبالطار، ماهوش بالستاتوس. الواحد ما كانش يكتب، كان يغنّي. وإن ما كانش يعرف يغنّي، كان يخلّي الراديو يغنّي بلاصتو، ويقعد يتفرّج في السقف."
+      ]},
+      { from: 155.3, to: 229, at: "2:35", title: "الأمثال والطياب", p: [
+        "بعد، جاء وقت الأمثال، والماكلة، والكلام اللي ما يتقالش.",
+        "في تونس، الحب ما يتقالش ديما بالكلام. يتقال بطبخة: «طبختلك براك، خاطر نحبّك». يتقال بقهوة تجيك سخونة، وبماء بارد في الصيف، وبـ«تغدّى قبل ما تمشي». ويتقال بكلمة صغيرة كي «ربي يخليك ليّا»، ولا «تسوى الدنيا وما فيها»، ولا «نموت عليك» اللي تتقال في نص الليل، ومرات تتقال لصاحبك على طاولة القهوة، ما تتقالش للي تحب.",
+        "والأمثال؟ الأمثال تقول الحقيقة بلا ما تجرح. يقولوا: «اللي يحبّك يخاف عليك». ويقولوا: «ما يحس بالجمرة كان اللي يعفس عليها». ويقولوا كلمة كبيرة: «الحب أعمى، أما الجيران يشوفو». وهاكي معلومة مهمة، خاطر في تونس الجيران يشوفو أكثر من العايلة.",
+        "وفي وسط هذا الكل، الحب يبدا بضحكة. يبدا بقهوة، ويكمل بكسكسي، ويسالي بـ... والله ما نحب نقول. كل واحد يعرف نهايتو."
+      ]},
+      { from: 229, to: 308.7, at: "3:49", title: "توّا", p: [
+        "أما توّا، الحكاية تبدّلت. ولا لا؟",
+        "ولّى عندنا إنستغرام، وولّى عندنا «ستوري» تبعثها في الليل وإنت عارف إنها موجهة لواحد برك، و«لايك» عندو معنى أكبر من كلمة. الميساج ولّى سريع، أما القلب بقى بطيء، وهاكا المشكل.",
+        "الحب توّا يمشي بعيد: واحد في تونس، وواحد في فرنسا ولا في الخليج ولا في ألمانيا. علاقة كاملة في شاشة، وفيديو في الليل، وصوت مقطّع، ووعد «نرجع في الصيف». مرات يرجع، ومرات ينسى، ومرات يرجع ويقولك: «تغيّرت».",
+        "وفي تونس، زيد على هذا، سوم العرس: الجهاز، والصداق، والكرة، والماشة، والقاعة، والتصاور. الحب هنا يتزاد عليه مشروع كامل. وبرشة شباب يقولولك: «نحب، أما ما نجّمش». وهاكا الحب يتأجّل، ويقعد يتفرّج في السنين وهي تعدّي.",
+        "وزيد الطلاق، اللي ولّى حكاية عادية في الحومة، والعلاقات اللي توفى بسرعة، والناس اللي تحب مرتين وتخاف من الثالثة. كل هذا حق، وما يلزمش نخبّيوه."
+      ]},
+      { from: 308.7, to: 999, at: "5:09", title: "الخاتمة", p: [
+        "نوفى، ونحكيو الكلمة الأخيرة.",
+        "الحب في تونس صغير في الكلام، كبير في الأفعال. ما يقولولكش «نحبّك» برشة، أما يجيبولك دوا وقت تمرض، ويقعدو معاك كي تكون تعبان، ويضحكو على غلطاتك قدام الناس ويسامحوها في السر.",
+        "يعني، إذا إنت في تونس وتحب واحد ولا واحدة، ما تستناش كلام كبير. قول حاجة صغيرة. بعث ميساج. جيب قهوة. إمشي معاها شوية طريق زايد. خاطر الحب هنا ما يتقاسش بالكلمات، يتقاس بالساعات اللي تعطيها بلا ما تحسب.",
+        "وأنا، في حلقتنا الجاية، باش نحكيو على حب من نوع آخر: حب الأم، وحب الجدة، وحب اللي مشى وما رجعش. حتى واحد ما يبكي، والله... خلّي، يمكن شوية.",
+        "شكراً على السمع، وإن تحب الحلقة، بعثها لواحد تحبّو. حتى هو يستحق يسمعها. في أمان الله."
+      ]}
+    ]
+  },
+  {
+    id: "ep2",
+    num: 2,
+    title: "حب اللي مشى وما رجعش",
+    sub: "أربع طرق للرحيل، وطقس واحد اسمه الانتظار: القهوة، والكرسي الفارغ، والصحن الزايد على الماكلة.",
+    cover: "assets/podcast-cover-2.jpg",
+    coverAlt: "غلاف الحلقة 2: طاولة قهوة تونسية وكرسي فارغ وقت الغروب",
+    src: "assets/podcast/ep2.mp3",
+    dur: "4:53",
+    chapters: [
+      { at: 0,     label: "0:00", t: "وين كنت وين إنت" },
+      { at: 48.3,  label: "0:48", t: "أربع طرق للرحيل" },
+      { at: 122.5, label: "2:02", t: "الانتظار: القهوة والكرسي الفارغ" },
+      { at: 182.4, label: "3:02", t: "الحياة اللي بعدو" },
+      { at: 241.5, label: "4:01", t: "الخاتمة: اكتب الجواب وما تبعثوش" }
+    ],
+    note: [
+      "«اللي مشى وما رجعش» ماهياش حكاية وحدة: اللي وعد ورجع كلام، واللي ركب وما جابش خبر، واللي مشى من الدنيا، واللي مشى من القلب وإنت قاعد في نفس الدار.",
+      "وفي الحلقة زادة: طقوس الانتظار، الأمثال اللي ما ترحمش، والحياة اللي لازم تكمل بعد الرحيل — بلا ما تنسى."
+    ],
+    teaser: "الحب اللي يرجع: كي تلقى واحد بلاصة فارغة، وتقرّر تعمّرها.",
+    transcript: [
+      { from: 0, to: 48.3, at: "0:00", title: "وين كنت وين إنت", p: [
+        "أهلاً بيك مرة أخرى في «قلبي في تونس».",
+        "في الحلقة اللي فاتت حكينا على الحب اللي موجود: القهوة، والجواب، والنظرة اللي تتقال بلا كلام. الليلة نحكيو على حب آخر، أخشن، وأصدق: حب اللي مشى وما رجعش.",
+        "وخليني نبدأ بصدق: كل واحد فينا يعرف واحد مشى. ولا هو نفسه مشى. يمشي واحد للخليج، ولا لفرنسا، ولا يمشي بالحرقة، ولا يمشي لدار أخرى، ولا يمشي من الدنيا. وكل مرة، واحد يبقى يتسنّى.",
+        "و«اللي مشى وما رجعش» ماهياش حكاية وحدة. هي أربع ولا خمس حكايات، وكل واحدة عندها وجعها الخاص، وكل واحدة تتسنّى بشكل مختلف."
+      ]},
+      { from: 48.3, to: 122.5, at: "0:48", title: "أربع طرق للرحيل", p: [
+        "نبداو من الأولى: اللي مشى ووعد يرجع.",
+        "«نرجع في الصيف». «نرجع كي نجمع شوية». «عام برك». وتقعد إنت تعدّ في المواسم: صيف يمشي، صيف يجي، والوعد ولّى كلمة تتقال في التيليفون، بعد ولّى ميساج، بعد ولّى ستوري، بعد... حتى الستوري ما بقاتش.",
+        "الثانية، وهي الأصعب: اللي مشى وما جابش خبر. الراجل اللي ركب وراح، والمرا اللي ما عرفتش وين وصلت، والأم اللي تقعد على الباب كل عشية. هاذي ماهياش حكاية «حبّ ما رجعش»، هاذي حكاية واحد ما عرفش حتى كيفاش يساليها.",
+        "الثالثة: اللي مشى من الدنيا. هنا ما فماش ميساج يتقرا، ولا تليفون يشرق، فمّا غير بلاصة في الدار، وريحة، وقميص معلّق، وصوت في التسجيلات.",
+        "والرابعة، وهي اللي تحرق أكثر خاطرها قريبة: اللي مشى من القلب وإنت قاعد في نفس الدار. الطلاق، ولا الفراق، ولا واحد يبقى في نفس الحومة ويمشي عليك كيما يمشي على غريب. هذا الرحيل ما فيهش بحر، أما فيه مسافة أكبر من البحر."
+      ]},
+      { from: 122.5, to: 182.4, at: "2:02", title: "الانتظار", p: [
+        "بعد، جاء وقت الانتظار، وهذا أطول وقت في الحكاية.",
+        "الانتظار في تونس عندو طقوس. القهوة في نفس البلاصة، والكرسي اللي يبقى فارغ. الصحن الزايد على الماكلة، خاطر «يمكن يجي». التيليفون اللي يشرق وإنت تجري عليه، وتلقى مكالمة من واحد آخر، ولا ما تلقى شي.",
+        "وفي الليل، الإعدادات: «آخر ظهور»، والصور اللي تقعد تتفرّج فيها كي ما يشوفك حد، والميساج اللي تكتبو وتعيّط لروحك «لا، ما نبعثوش».",
+        "والأمثال في تونس ما ترحمش. يقولوا: «الغايب حجّتو معاه». ويقولوا: «اللي يبعد على العين يبعد على القلب». ويقولوا كلمة قاسحة، أما فيها رحمة: «اللي مشى ما يرجعش كيما كان». حتى كان رجع، يرجع إنسان آخر، وإنت زادة ولّيت إنسان آخر."
+      ]},
+      { from: 182.4, to: 241.5, at: "3:02", title: "الحياة اللي بعدو", p: [
+        "هنا الجزء اللي ما يحبش حد يسمعو، أما لازم يتقال: الحياة ما تحبسش على واحد مشى.",
+        "الحب ما يموتش، هذا صحيح. أما الحب يبدّل بلاصة. يخرج من غرفة الانتظار، ويمشي يقعد في زاوية أخرى في القلب، ويولّي ذكرى وحنية، ماهوش سجن.",
+        "والفرق كبير بين «ما ننساش» و«ما نعيشش». ما تنساش، هذا حقك، وهاذي حريتك. أما تعليق حياتك على وعد واحد قالو إنسان في ليلة صيف، هاذي ماهياش وفاء، هاذي غلطة في حق روحك.",
+        "وبرشة ناس في تونس تعرف هذا. المرا اللي ولّت تخدم وتقرا بعد ما مشى راجلها. الراجل اللي ربّى ولادو وحدو. الأم اللي بقت تعيّط لأصحاب ولدها كل عيد، وتضحك معاهم كيما كان يضحك هو.",
+        "الحياة بعد الرحيل ماهياش خيانة للمشى. هي احترام للوقت اللي عطاك، وللحب اللي بقى."
+      ]},
+      { from: 241.5, to: 999, at: "4:01", title: "الخاتمة", p: [
+        "نوفى بكلمة صغيرة، بلاش نصائح كبيرة.",
+        "إذا إنت اليوم تسنّى واحد مشى: ما تنساش، أما عيش. حضّر قهوتك، وحضّر نهارك، وحضّر حاجة تحبها إنت. وإذا تحب تكتبلو، اكتب جواب كامل، حطّو في الدرج، وما تبعثوش. مرات الجواب يشفى كاتبها، حتى كان ما قرى حد.",
+        "واللي مشى ما رجعش، ماهوش عدوّك. كان مشى خاطر ما قدرش، ماهيش غلطتك. وإن كان مشى خاطر ما حبّكش، راهو ما يستاهلش تسنينك.",
+        "وفي الحلقة الجاية، باش نحكيو على الحب اللي يرجع: كي تلقى واحد بلاصة فارغة، وتقرّر تعمّرها.",
+        "شكراً على السمع. وإن تحب الحلقة، بعثها لواحد يعرف حكاية كيما هاذي... ولا لواحد هو روحو هذه الحكاية. في أمان الله."
+      ]}
+    ]
+  }
+];
+
 (function(){
   var audio = document.getElementById('audio');
   var play = document.getElementById('play');
@@ -261,19 +336,99 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;
   var seek = document.getElementById('seek');
   var time = document.getElementById('time');
   var speedBtn = document.getElementById('speed');
-  var chapters = Array.prototype.slice.call(document.querySelectorAll('#chapters li'));
-  var parts = Array.prototype.slice.call(document.querySelectorAll('section.part'));
-  var chapterAt = chapters.map(function(li){ return parseFloat(li.querySelector('button').dataset.at); });
-  var speeds = [1, 1.25, 1.5, 2, 0.75];
-  var si = 0;
+  var chaptersEl = document.getElementById('chapters');
+  var partsEl = document.getElementById('parts');
+  var tabsEl = document.getElementById('tabs');
+  var speeds = [1, 1.25, 1.5, 2, 0.75], si = 0;
+  var current = 0, chapterAt = [], chapters = [], parts = [];
 
   function fmt(s){
     if (!isFinite(s)) s = 0;
     var m = Math.floor(s / 60), x = Math.floor(s % 60);
     return (m < 10 ? '0' : '') + m + ':' + (x < 10 ? '0' : '') + x;
   }
+  function el(tag, cls, txt){
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (txt != null) n.textContent = txt;
+    return n;
+  }
+
+  /* التبويبات */
+  EPISODES.forEach(function(ep, i){
+    var b = el('button', null, 'الحلقة ' + ep.num + ' — ' + ep.title.split(':')[0]);
+    b.type = 'button';
+    b.setAttribute('role', 'tab');
+    b.dataset.i = i;
+    b.addEventListener('click', function(){ load(i, true); });
+    tabsEl.appendChild(b);
+  });
+
+  function load(i, playNow){
+    current = i;
+    var ep = EPISODES[i];
+    Array.prototype.forEach.call(tabsEl.children, function(b, k){
+      b.setAttribute('aria-selected', k === i ? 'true' : 'false');
+    });
+    document.getElementById('epTag').textContent = 'بودكاست · حلقة ' + ep.num;
+    document.getElementById('epTitle').textContent = ep.title;
+    document.getElementById('epSub').textContent = ep.sub;
+    document.getElementById('epDur').textContent = ep.dur;
+    var img = document.getElementById('cover');
+    img.src = ep.cover; img.alt = ep.coverAlt;
+    document.getElementById('dl').href = ep.src;
+
+    audio.src = ep.src;
+    audio.load();
+    time.textContent = '00:00 / ' + ep.dur;
+    seek.value = 0; seek.style.setProperty('--p', '0%');
+    iP.hidden = false; iPa.hidden = true;
+
+    /* الفصول */
+    chaptersEl.innerHTML = '';
+    chapterAt = [];
+    chapters = ep.chapters.map(function(c){
+      var li = el('li');
+      var b = el('button');
+      b.type = 'button';
+      b.appendChild(el('span', 'num', c.label));
+      b.appendChild(el('span', 't', c.t));
+      b.addEventListener('click', function(){
+        audio.currentTime = c.at; audio.play(); paint();
+      });
+      li.appendChild(b);
+      chaptersEl.appendChild(li);
+      chapterAt.push(c.at);
+      return li;
+    });
+
+    /* النص */
+    partsEl.innerHTML = '';
+    parts = ep.transcript.map(function(sec){
+      var s = el('section', 'part');
+      s.dataset.from = sec.from; s.dataset.to = sec.to;
+      var head = el('div', 'head');
+      head.appendChild(el('h3', null, sec.title));
+      head.appendChild(el('span', 'at', sec.at));
+      s.appendChild(head);
+      sec.p.forEach(function(t){ s.appendChild(el('p', null, t)); });
+      partsEl.appendChild(s);
+      return s;
+    });
+
+    /* الملاحظات والتيزر */
+    var nb = document.getElementById('noteBody');
+    nb.innerHTML = '';
+    ep.note.forEach(function(t){ nb.appendChild(el('p', null, t)); });
+    document.getElementById('teaser').textContent = ep.teaser;
+
+    if (history.replaceState) history.replaceState(null, '', '#' + ep.id);
+    paint();
+    if (playNow) { audio.play(); }
+  }
+
   function paint(){
-    var d = audio.duration || 369;
+    var d = audio.duration || 300;
     var p = d ? (audio.currentTime / d) * 100 : 0;
     seek.value = p;
     seek.style.setProperty('--p', p + '%');
@@ -281,15 +436,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;
     var idx = 0;
     for (var i = 0; i < chapterAt.length; i++) if (audio.currentTime >= chapterAt[i] - 0.3) idx = i;
     chapters.forEach(function(li, i){ li.classList.toggle('on', i === idx); });
-    parts.forEach(function(el){
-      var on = audio.currentTime >= parseFloat(el.dataset.from) - 0.3 &&
-               audio.currentTime < parseFloat(el.dataset.to) - 0.3;
-      el.classList.toggle('active', on);
+    parts.forEach(function(s){
+      var on = audio.currentTime >= parseFloat(s.dataset.from) - 0.3 &&
+               audio.currentTime < parseFloat(s.dataset.to) - 0.3;
+      s.classList.toggle('active', on);
     });
   }
-  function toggle(){
-    if (audio.paused) { audio.play(); } else { audio.pause(); }
-  }
+
+  function toggle(){ if (audio.paused) audio.play(); else audio.pause(); }
   play.addEventListener('click', toggle);
   audio.addEventListener('play', function(){ iP.hidden = true; iPa.hidden = false; play.setAttribute('aria-label', 'وقّف'); });
   audio.addEventListener('pause', function(){ iP.hidden = false; iPa.hidden = true; play.setAttribute('aria-label', 'شغّل الحلقة'); });
@@ -304,25 +458,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;
     audio.currentTime = Math.max(0, audio.currentTime - 10); paint();
   });
   document.getElementById('fwd10').addEventListener('click', function(){
-    audio.currentTime = Math.min(audio.duration || 369, audio.currentTime + 10); paint();
+    audio.currentTime = Math.min(audio.duration || 300, audio.currentTime + 10); paint();
   });
   speedBtn.addEventListener('click', function(){
     si = (si + 1) % speeds.length;
     audio.playbackRate = speeds[si];
     speedBtn.textContent = '×' + speeds[si];
   });
-  chapters.forEach(function(li){
-    li.querySelector('button').addEventListener('click', function(){
-      audio.currentTime = parseFloat(this.dataset.at);
-      audio.play();
-      paint();
-    });
-  });
   document.addEventListener('keydown', function(e){
-    if (e.target.tagName === 'INPUT' || e.target.tagName === 'BUTTON') return;
+    if (['INPUT', 'BUTTON', 'A'].indexOf(e.target.tagName) > -1) return;
     if (e.code === 'Space') { e.preventDefault(); toggle(); }
   });
-  paint();
+
+  var start = 0;
+  if (/^#ep2$/.test(location.hash)) start = 1;
+  load(start, false);
 })();
 </script>
 </body>
